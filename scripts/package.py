@@ -98,7 +98,7 @@ def vendor_selection():
 
 def write_archive(destination, prefix, files, metadata):
     with destination.open("wb") as raw, gzip.GzipFile(
-        filename="", fileobj=raw, compresslevel=6, mtime=0,
+        filename="", mode="wb", fileobj=raw, compresslevel=6, mtime=0,
     ) as compressed, tarfile.open(fileobj=compressed, mode="w", format=tarfile.PAX_FORMAT) as archive:
         for name, path in sorted(files.items()):
             file = tarfile.TarInfo(f"{prefix}/{name}")
