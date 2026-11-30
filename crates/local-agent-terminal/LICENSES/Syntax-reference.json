@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "scope": "Pinned embedded syntax inputs and retained notices; not a complete source/license audit or independent asset regeneration",
+  "packages": {
+    "syntect": {
+      "version": "5.3.0",
+      "archive_sha256": "656b45c05d95a5704399aeef6bd0ddec7b2b3531b7c9e900abbf7c4d2190c925",
+      "repository_revision": "e4670846ecf16d8832db6c43d531bec466214e27",
+      "selected_inputs": {
+        "LICENSE.txt": "c695a20d7feb2463ecc9f0a966c88ed1581e364e1e22796e0ded020b571fa43b",
+        ".cargo_vcs_info.json": "5a1258994a0cc3b5d8fdaa8f437ad0ab9bf20dcb31e1dfc726a7c605e19a23ea"
+      }
+    },
+    "two-face": {
+      "version": "0.5.2+bat-0.26.1",
+      "archive_sha256": "915be7adc2ff6f4338acbf71f3eda0a146f46003b992a1669c674308610efdac",
+      "repository_revision": "67b64e632ceefe70e5f20f3eb797d9e33560a11c",
+      "selected_inputs": {
+        "LICENSE-MIT": "7206e5cec3869d1c394ba80866d1cc25c0a749e3d4e0d229801a722e37b670c6",
+        "LICENSE-APACHE": "6da61c67477940fc0bfc3a5f65ae1813b1c54c4e3b2572de26f802f097d8b03c",
+        ".cargo_vcs_info.json": "f9342360596fc64d28eccf76278708b63d9ab0e20174f44e25109e59de023bc7",
+        "generated/syntaxes-fancy-newlines.bin": "758bf07782d9d81479db7a0c4651aebf844ef20510ceb5bee08c61158368b0f3",
+        "generated/acknowledgements_full.bin": "e4bf45ad159b67de6a7152874904728adb6421996eb15da01ca75406e6cd51fb"
+      }
+    }
+  },
+  "syntax_records": 213,
+  "selected_features": {
+    "syntect": [
+      "parsing",
+      "regex-fancy"
+    ],
+    "two-face": [
+      "syntect-fancy"
+    ]
+  },
+  "native_regex_library_selected": false,
+  "default_syntaxes_or_themes_selected": false,
+  "grammar_files_loaded_at_runtime": false,
+  "downloads_at_runtime": false,
+  "asset_regeneration_complete": false,
+  "notice_generation": "cargo run --locked --offline --example syntax_assets -- licenses",
+  "language_inventory_generation": "cargo run --locked --offline --example syntax_assets -- languages",
+  "exported_files": {
+    "Syntax-languages.tsv": "074e18a52c4b62bfa6e9d3cbecd10a552f36d24d88b4c8d15a7b88964f9465b9",
+    "Syntect-MIT.txt": "c695a20d7feb2463ecc9f0a966c88ed1581e364e1e22796e0ded020b571fa43b",
+    "two-face-APACHE.txt": "6da61c67477940fc0bfc3a5f65ae1813b1c54c4e3b2572de26f802f097d8b03c",
+    "two-face-MIT.txt": "7206e5cec3869d1c394ba80866d1cc25c0a749e3d4e0d229801a722e37b670c6",
+    "Syntax-grammars.md": "629ba43b79d21203c0f93600ef01bfeb7146b5b14fca25a19c86659189c14d02"
+  },
+  "remaining": [
+    "Full review of newly selected dependency sources and grammar-asset generation/tool inputs",
+    "Final distribution/license review and first-party publication license decision"
+  ],
+  "source_archive_generated_assets": {
+    "generated/acknowledgements_full.bin": {
+      "bytes": 11715,
+      "sha256": "e4bf45ad159b67de6a7152874904728adb6421996eb15da01ca75406e6cd51fb"
+    },
+    "generated/syntaxes-fancy-newlines.bin": {
+      "bytes": 959011,
+      "sha256": "758bf07782d9d81479db7a0c4651aebf844ef20510ceb5bee08c61158368b0f3"
+    },
+    "generated/syntaxes-fancy-no-newlines.bin": {
+      "bytes": 957743,
+      "sha256": "14907b8da6438cba2af4dc5650b76a571db583aa1a981e8f1d8e4b9233c34c53"
+    },
+    "generated/syntaxes-onig-newlines.bin": {
+      "bytes": 983684,
+      "sha256": "7b567f54cf1b4b33abb7b64258647c256f99043c4bee6804b38f9ef612d0110a"
+    },
+    "generated/syntaxes-onig-no-newlines.bin": {
+      "bytes": 982367,
+      "sha256": "45e130ac157619bd2af7a4d50cf180ceda9ebe9058611fea5303b1a28f391fbb"
+    },
+    "generated/themes.bin": {
+      "bytes": 62593,
+      "sha256": "be28f0c1a167469c5bd1e5311d4d3503e6503b378791f2afb9e3e5f2f7f4642e"
+    }
+  },
+  "theme_acknowledgements": {
+    "records": 12,
+    "exported_file": "Syntax-themes.md",
+    "sha256": "5fafeb24532afa280e14436e81568a9a9a05ac40ad0caeda501c6df0915f98d5",
+    "command": "cargo run --locked --offline --example syntax_assets -- theme-licenses",
+    "themes_selected_by_photosorter_terminal": false
+  }
+}

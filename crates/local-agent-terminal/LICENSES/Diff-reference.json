@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "scope": "Default numbered diff/word comparison adapted as bounded display-only Rust. No source regeneration, complete package audit or general jsdiff options/API parity.",
+  "pi": {
+    "path": "packages/coding-agent/src/modes/interactive/components/diff.ts",
+    "sha256": "b43f8d91ba9f19088dc9dc86126091c3fdfca25eac6461f5510f5e1e9ddd6491",
+    "git_blob_verified": true
+  },
+  "pi_commit": "71dca871bc80b6bc97be37f0ca3189399d651fff",
+  "jsdiff": {
+    "version": "8.0.4",
+    "license": "BSD-3-Clause",
+    "files": {
+      "package.json": "372a1ad33bcaded0234d5d327d1164c18968ee3f2e9f362ddd22e4489e91e369",
+      "LICENSE": "eda81a415869e67809f6a9f3fd6056062cb83a462118e07eec5e92b2e0c40ce9",
+      "libesm/diff/base.js": "faa81734df6ea7f8034efc5572ad1bbf19c50b300fdd183baf0d7813c5eec3b2",
+      "libesm/diff/word.js": "c1d6a6c52ef517e4ea9df6d71465fa520ce677d1b4e127425e3c2d8cf14f7a22",
+      "libesm/util/string.js": "0836eacdebdb30c8aba0e898f9c7a45e236d036848ccfb058f56745f5ff020d3"
+    }
+  },
+  "original_method_record": "docs/pi-numbered-diff-reference-2026-11-10.json",
+  "original_method_record_sha256": "5d8717554bd6979fc6ac5b469420028dd993ee9263ec621cbb3df69f11b96dee",
+  "generated_fixture_sha256": "b670641a79404e948e362f402bb632116d859dce883dd3a9b6e1797f1dfa0df6",
+  "rights_review_complete": false,
+  "generated_supplement_sha256": "77136655384358d6b1d4f001d9c55a6665593fc2d274128998a93946d4f7c4dc",
+  "supplemental_method_record": {
+    "path": "docs/pi-numbered-diff-supplement-2026-11-10.json",
+    "sha256": "58f19e60469521f1d9206b91c8d1bacf8ea76abc709937540b272d5fc9485343"
+  },
+  "retained_original_sources": "third_party/pi-diff-reference/provenance.json"
+}

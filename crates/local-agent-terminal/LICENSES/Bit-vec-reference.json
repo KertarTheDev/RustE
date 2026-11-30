@@ -1,0 +1,18 @@
+{
+  "scope": "Pinned modified Bit-vec dependency used through the fancy regex syntax renderer; full publication/source/rights review remains separate.",
+  "package": {
+    "name": "bit-vec",
+    "version": "0.8.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "checksum": "5e764a1d40d510daf35e07be9eb06e75770908c27d411ee6c92109c9840eaaf7"
+  },
+  "upstream_library_sha256": "2c570ee7e33315cb8f1cbb33bbb91aee9b4b9dc8521f488837414e890a149084",
+  "modified_library_sha256": "39a8f6396e15a9ec89765b6b767da7cdbbca7a350ddb0b4ea0ff0d13327edc10",
+  "patch_sha256": "cb0d034b7ab00ef46989a3959e802eb79cd62b01f25c652f39153022c07a02c0",
+  "licenses": {
+    "Bit-vec-MIT.txt": "f51ac2c59a222f7476ce507ca879960e2b64ea64bb2786eefdbeb7b0b538d1b7",
+    "Bit-vec-APACHE.txt": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90"
+  },
+  "local_source": "../../third_party/bit-vec",
+  "local_provenance": "../../third_party/bit-vec-provenance.json"
+}

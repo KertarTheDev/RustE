@@ -1,0 +1,33 @@
+{
+  "binding": {
+    "application": "numeric-compatibility:policy-v1",
+    "identity": {
+      "model": "numeric-fixture"
+    },
+    "summary_prompt": "Summarize saved data.",
+    "system_prompt": "Preserve numeric metadata.",
+    "tools": [
+      {
+        "function": {
+          "name": "echo",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      }
+    ]
+  },
+  "entry_ids": [
+    "17f4138da8e8a7b2c25593c69b56770a4304a7e9e69ff19bf9c63e535ff87e66",
+    "fce1122975a3b4216246a47ad2fbdf1727be79257e80ba944fcd7b5879ad27ca",
+    "5ba2eb8f1e90636a2713857cc291542e9af9b871d323b6b66c1e6415fdeb3b4e",
+    "f63d1070713db7d7d63238b568ee24abbe3241c3b24bf03e378b45066f519c2f",
+    "b1eb0e1f4e839f42adda0c191e7587da1047470a83cc19ba97f98b34a7054abc"
+  ],
+  "journal_id": "19de6035cd91406b47e1d6d07fc7a3fa287e5abf5fe037f112742924074e9628",
+  "values": 1035
+}

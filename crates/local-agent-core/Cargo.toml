@@ -1,0 +1,29 @@
+[package]
+name = "local-agent-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "MIT"
+publish = false
+build = false
+description = "Application-neutral streaming agent loop with explicit journal and executor interfaces"
+readme = "README.md"
+include = ["src/**", "tests/**", "examples/**", "README.md", "NOTICE.md", "LICENSE", "LICENSES/**"]
+
+[lib]
+proc-macro = false
+
+[features]
+file-journal = ["dep:sha2"]
+
+[dependencies]
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }
+sha2 = { version = "=0.11.1", default-features = false, optional = true }
+
+[[example]]
+name = "durable_echo"
+required-features = ["file-journal"]
+
+[lints.rust]
+unsafe_code = "forbid"

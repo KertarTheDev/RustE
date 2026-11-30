@@ -1,0 +1,31 @@
+{
+  "name": "subtle",
+  "version": "2.6.1",
+  "source": "registry+https://github.com/rust-lang/crates.io-index",
+  "checksum": "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292",
+  "repository_commit": "5457b5448b021d1da101ababbb854e6657233943",
+  "upstream_files": {
+    ".cargo_vcs_info.json": "7d885b684d7e5fb3dd82cb4d9c093bff170cd2ac7c2d03b37721c93fc371a290",
+    ".github/workflows/test.yml": "93e02ec47355f7703ea786d49e9fbdbff5120c0eb65e93bae8c0b57fd0aa4d83",
+    "CHANGELOG.md": "02f92a31269311c965b1dfa705f22f341dc9cce73af08a8c9840c91b8ceb79df",
+    "CONTRIBUTING.md": "2fbb44138ececdef7c0950fae6ed1dcad481fb2f368df0e3734c9902be791f3e",
+    "Cargo.toml": "a3b9aefa358b0cd742de62e880ea080414ead838847a95892acaa58575dfc4cf",
+    "Cargo.toml.orig": "96e660a887170f9c01deb01a166b5e0c881a3e8fb7d5fe78658c7ce5eef3440d",
+    "LICENSE": "d1fc1bc0d155df60b2e7705b6b2ae02a05c96f948e1cec6e2fb86360b09f346b",
+    "README.md": "3c538225aea51d063002e1b9732904053061914993f7ec880a18bd597d9df49b",
+    "src/lib.rs": "ced6ebd3622af527cbbbb09feb57a2894751ff07e7ca8f97f22bad89401e5c8d",
+    "tests/mod.rs": "11223367ef0f5555bd7c5d52dbbc3cee481207208af82319e5c33eadf7a18c08"
+  },
+  "modified_files": {
+    "src/lib.rs": {
+      "sha256": "eb8de3233dc6ed915f7e8bb39bb1a8fe59efeacd4f66566f740247f2f11171ac",
+      "reason": "Mask release Choice inputs to a boolean before the optimization barrier, preserving the safe Ordering selector invariant"
+    }
+  },
+  "added_files": {},
+  "path": "third_party/subtle",
+  "patch_sha256": "650143182e12dd8a55a07444a7319f45d51b2ea36aaa899f627cb40e3b7147d9",
+  "reference": "third_party/subtle-reference/provenance.json",
+  "reference_sha256": "8421b730ae0b5af3284dda1eff2408982e6c4781a6958b6854c7411eb2d51b2f",
+  "scope": "All upstream packaged Rust sources and normalized manifest were read in 23e136e; this patch changes only Choice construction. All other source and notice bytes are retained. Full source coverage is retained as a local dependency review, not removed from audit accounting."
+}

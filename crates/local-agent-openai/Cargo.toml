@@ -1,0 +1,30 @@
+[package]
+name = "local-agent-openai"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "MIT"
+publish = false
+build = false
+description = "Explicit offline-default OpenAI-compatible transport for local-agent-core"
+readme = "README.md"
+include = ["src/**", "tests/**", "examples/**", "README.md", "NOTICE.md", "LICENSE"]
+
+[lib]
+proc-macro = false
+
+[features]
+durable-example = ["local-agent-core/file-journal"]
+
+[dependencies]
+local-agent-core = { version = "=0.1.0", path = "../local-agent-core" }
+serde_json = "=1.0.154"
+ureq = { version = "=3.5.0", default-features = false, features = ["rustls"] }
+log = { version = "=0.4.34", features = ["max_level_off"] }
+
+[[example]]
+name = "local_chat"
+required-features = ["durable-example"]
+
+[lints.rust]
+unsafe_code = "forbid"

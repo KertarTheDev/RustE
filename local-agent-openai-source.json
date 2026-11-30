@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "name": "local-agent-openai",
+  "version": "0.1.0",
+  "path": "crates/local-agent-openai",
+  "scope": "Complete byte inventory of the explicit first-party adapter; not a complete source/license audit",
+  "full_source_review_complete": false,
+  "files": {
+    ".cargo/config.toml": "e3987c0b3ce7c845d7c8dabd72bf638678ffc481abbd446418e4668d0e248a7e",
+    "Cargo.lock": "ea9f545d4125a7b2f6325885490d0b3715eb1a9f568f52b3cc6f5885591bfd59",
+    "Cargo.toml": "e1079dd79cc975715972d9b02a3f78917feaca7d630f2d96aeb2b8de100a246a",
+    "LICENSE": "5c1d2b84ad3828d3bd82fa602f32c1cc033c2cf67d24faea245aacac7808ad9c",
+    "NOTICE.md": "d1749da5fe173481dbc0e7cc1090b1f6afd510e150ed5fbef131e1fdc2dbb992",
+    "README.md": "97f05a607e5dd442f5531ad6b18ec2c2aba44081b8c00054cfbea0fe4d6fc518",
+    "examples/local_chat.rs": "f632cdc29d79ec3ea9b7f277e160849b70124009d9e1424d08950d126c9c80ef",
+    "src/config.rs": "78146a58f6bdf670720261b9692e02d0bbf54687c5d3267957c66b8dd7333fbf",
+    "src/error.rs": "2d5b13fdfdd7b1fe0459decfcbc244f1625eac71b6efd1a2e52009ccd30127f4",
+    "src/lib.rs": "41102cceb40ee7861fb418bde4e0bfe40d9fabeb6afd1ee99ec8c6b4e0d2ba6e",
+    "src/retry.rs": "9e9e6497cb0b4e02ae0250c02be25741d446bf7af27e9e11b86601571aa7eb66",
+    "src/transport.rs": "89f799d980292a7393d414fe73ac8de065c9be1775499c81018288d4d3d876b6",
+    "tests/fixtures/http_retry_dates.json": "0b71b1af5d2fa09474c63b13274aef88a92c580bc04b69b8e0e07fb90befbb15",
+    "tests/local_chat_fixture.py": "1728817a253690c4496b2e02a8485efe75e74a4a49ef0356d2f0ba09939d628f",
+    "tests/provider.rs": "ef984aea178f3f44957b83b65eb356c55ede2d05aa0d935709904fd6b95ea97c",
+    "tests/support/retry_cases.rs": "da172b51b29d1a1e6d3e6410eaa3b0c9a7e6c46a4ec7dc1465edcf0cb23b2747",
+    "tests/support/runtime_cases.rs": "883e38a7302d53b77ed7a3ff7a743091b1e943c25b15a63617a58b943e8405a9"
+  }
+}

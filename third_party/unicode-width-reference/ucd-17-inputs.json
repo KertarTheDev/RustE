@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "scope": "Pinned official Unicode 17 development inputs for offline regeneration; no runtime download, model input or signed-distribution claim.",
+  "version": "17.0.0",
+  "archive": {
+    "path": "UCD.zip",
+    "url": "https://www.unicode.org/Public/17.0.0/ucd/UCD.zip",
+    "bytes": 9101877,
+    "sha256": "2066d1909b2ea93916ce092da1c0ee4808ea3ef8407c94b4f14f5b7eb263d28e",
+    "seconds": 26.305954837007448,
+    "retrieved_at_UTC": "2026-11-15T10:03:23Z"
+  },
+  "license": {
+    "path": "LICENSE-UNICODE",
+    "url": "https://www.unicode.org/license.txt",
+    "bytes": 1995,
+    "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "seconds": 0.1265372692141682,
+    "retrieved_at_UTC": "2026-11-15T10:03:23Z"
+  },
+  "official_members": [
+    {
+      "path": "DerivedCoreProperties.txt",
+      "bytes": 1134783,
+      "sha256": "24c7fed1195c482faaefd5c1e7eb821c5ee1fb6de07ecdbaa64b56a99da22c08"
+    },
+    {
+      "path": "EastAsianWidth.txt",
+      "bytes": 201595,
+      "sha256": "ea7ce50f3444a050333448dffef1cadd9325af55cbb764b4a2280faf52170a33"
+    },
+    {
+      "path": "HangulSyllableType.txt",
+      "bytes": 51360,
+      "sha256": "5a57450afde0d082bc5026f7458649eac3b615490cc7e3d916b0367f1593c0e3"
+    },
+    {
+      "path": "LineBreak.txt",
+      "bytes": 263180,
+      "sha256": "e6a18fa91f8f6a6f8e534b1d3f128c21ada45bfe152eb6b1bcc5e15fd8ac92e6"
+    },
+    {
+      "path": "NormalizationTest.txt",
+      "bytes": 2827429,
+      "sha256": "5019ffd530751a741900c849c0e010332f142a3612234639bd200b82138a87db"
+    },
+    {
+      "path": "PropList.txt",
+      "bytes": 145465,
+      "sha256": "130dcddcaadaf071008bdfce1e7743e04fdfbc910886f017d9f9ac931d8c64dd"
+    },
+    {
+      "path": "ReadMe.txt",
+      "bytes": 740,
+      "sha256": "9fe1a90bd32659d7953616283dc2bffaa165518aae9ace026040c42c559ba606"
+    },
+    {
+      "path": "UnicodeData.txt",
+      "bytes": 2198209,
+      "sha256": "2e1efc1dcb59c575eedf5ccae60f95229f706ee6d031835247d843c11d96470c"
+    },
+    {
+      "path": "auxiliary/GraphemeBreakProperty.txt",
+      "bytes": 99377,
+      "sha256": "d6b51d1d2ae5c33b451b7ed994b48f1f4dc62b2272a5831e7fd418514a6bae89"
+    },
+    {
+      "path": "emoji/emoji-data.txt",
+      "bytes": 107324,
+      "sha256": "2cb2bb9455cda83e8481541ecf5b6dfda66a3bb89efa3fa7c5297eccf607b72b"
+    },
+    {
+      "path": "emoji/emoji-variation-sequences.txt",
+      "bytes": 38315,
+      "sha256": "bb3d09ef03f206012c7532dd52dc0a21c9efddba0135ea4cf0d9201b8b9bba7e"
+    },
+    {
+      "path": "extracted/DerivedCombiningClass.txt",
+      "bytes": 182705,
+      "sha256": "191463abfbd202703c6fd6776a92a23ac44ec65e0476a7f95aa91ca492cef29b"
+    },
+    {
+      "path": "extracted/DerivedGeneralCategory.txt",
+      "bytes": 277514,
+      "sha256": "d62e5bab70ca74f099343f71224fa051cb1fdd61a1ab45c0488c44cfc0b6102e"
+    },
+    {
+      "path": "extracted/DerivedJoiningGroup.txt",
+      "bytes": 25323,
+      "sha256": "bb67e0c00b88acfa5be633967b66b23326844a86e49c6fde7b57960d3af66cae"
+    },
+    {
+      "path": "extracted/DerivedJoiningType.txt",
+      "bytes": 40635,
+      "sha256": "f39ebe974825d6736aee15582250307aa532b2cfab3caf3f86bd23fddc9c5c4d"
+    }
+  ],
+  "normalization_rows": 20034,
+  "normalization_columns": [
+    "source",
+    "NFC",
+    "NFD",
+    "NFKC",
+    "NFKD"
+  ],
+  "normalization_section_rows": {
+    "@Part0": 45,
+    "@Part1": 17086,
+    "@Part2": 1936,
+    "@Part3": 194,
+    "@Part4": 735,
+    "@Part5": 38
+  },
+  "local_offline_archive": ".runtime/unicode-width-ucd-17/UCD.zip",
+  "offline_inputs_marker": ".runtime/unicode-width-ucd-17/OFFLINE_INPUTS"
+}

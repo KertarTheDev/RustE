@@ -1,0 +1,1232 @@
+{
+ "pi_commit": "71dca871bc80b6bc97be37f0ca3189399d651fff",
+ "source_sha256": "951d8343bf5c67163135161a3af57191666d206da36cb85f956490c237b6f16c",
+ "cases": [
+  {
+   "text": "",
+   "expected": false
+  },
+  {
+   "text": "invalid request",
+   "expected": false
+  },
+  {
+   "text": "authentication server error",
+   "expected": true
+  },
+  {
+   "text": "server error context length exceeded",
+   "expected": true
+  },
+  {
+   "text": "connection\ud83d\udcbberror",
+   "expected": false
+  },
+  {
+   "text": "connection\u754cerror",
+   "expected": true
+  },
+  {
+   "text": "prefix overloaded suffix",
+   "expected": true
+  },
+  {
+   "text": "OVERLOADED",
+   "expected": true
+  },
+  {
+   "text": "prefix ratelimit suffix",
+   "expected": true
+  },
+  {
+   "text": "RATELIMIT",
+   "expected": true
+  },
+  {
+   "text": "prefix rate limit suffix",
+   "expected": true
+  },
+  {
+   "text": "RATE LIMIT",
+   "expected": true
+  },
+  {
+   "text": "prefix rate_limit suffix",
+   "expected": true
+  },
+  {
+   "text": "RATE_LIMIT",
+   "expected": true
+  },
+  {
+   "text": "prefix rateXlimit suffix",
+   "expected": true
+  },
+  {
+   "text": "RATEXLIMIT",
+   "expected": true
+  },
+  {
+   "text": "prefix rate\nlimit suffix",
+   "expected": false
+  },
+  {
+   "text": "RATE\nLIMIT",
+   "expected": false
+  },
+  {
+   "text": "prefix rate\rlimit suffix",
+   "expected": false
+  },
+  {
+   "text": "RATE\rLIMIT",
+   "expected": false
+  },
+  {
+   "text": "prefix rate\u2028limit suffix",
+   "expected": false
+  },
+  {
+   "text": "RATE\u2028LIMIT",
+   "expected": false
+  },
+  {
+   "text": "prefix rate\ud83d\udcbblimit suffix",
+   "expected": false
+  },
+  {
+   "text": "RATE\ud83d\udcbbLIMIT",
+   "expected": false
+  },
+  {
+   "text": "prefix too many requests suffix",
+   "expected": true
+  },
+  {
+   "text": "TOO MANY REQUESTS",
+   "expected": true
+  },
+  {
+   "text": "prefix 429 suffix",
+   "expected": true
+  },
+  {
+   "text": "429",
+   "expected": true
+  },
+  {
+   "text": "prefix 500 suffix",
+   "expected": true
+  },
+  {
+   "text": "500",
+   "expected": true
+  },
+  {
+   "text": "prefix 502 suffix",
+   "expected": true
+  },
+  {
+   "text": "502",
+   "expected": true
+  },
+  {
+   "text": "prefix 503 suffix",
+   "expected": true
+  },
+  {
+   "text": "503",
+   "expected": true
+  },
+  {
+   "text": "prefix 504 suffix",
+   "expected": true
+  },
+  {
+   "text": "504",
+   "expected": true
+  },
+  {
+   "text": "prefix 524 suffix",
+   "expected": true
+  },
+  {
+   "text": "524",
+   "expected": true
+  },
+  {
+   "text": "prefix serviceunavailable suffix",
+   "expected": true
+  },
+  {
+   "text": "SERVICEUNAVAILABLE",
+   "expected": true
+  },
+  {
+   "text": "prefix service unavailable suffix",
+   "expected": true
+  },
+  {
+   "text": "SERVICE UNAVAILABLE",
+   "expected": true
+  },
+  {
+   "text": "prefix service_unavailable suffix",
+   "expected": true
+  },
+  {
+   "text": "SERVICE_UNAVAILABLE",
+   "expected": true
+  },
+  {
+   "text": "prefix serviceXunavailable suffix",
+   "expected": true
+  },
+  {
+   "text": "SERVICEXUNAVAILABLE",
+   "expected": true
+  },
+  {
+   "text": "prefix service\nunavailable suffix",
+   "expected": false
+  },
+  {
+   "text": "SERVICE\nUNAVAILABLE",
+   "expected": false
+  },
+  {
+   "text": "prefix service\runavailable suffix",
+   "expected": false
+  },
+  {
+   "text": "SERVICE\rUNAVAILABLE",
+   "expected": false
+  },
+  {
+   "text": "prefix service\u2028unavailable suffix",
+   "expected": false
+  },
+  {
+   "text": "SERVICE\u2028UNAVAILABLE",
+   "expected": false
+  },
+  {
+   "text": "prefix service\ud83d\udcbbunavailable suffix",
+   "expected": false
+  },
+  {
+   "text": "SERVICE\ud83d\udcbbUNAVAILABLE",
+   "expected": false
+  },
+  {
+   "text": "prefix servererror suffix",
+   "expected": true
+  },
+  {
+   "text": "SERVERERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix server error suffix",
+   "expected": true
+  },
+  {
+   "text": "SERVER ERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix server_error suffix",
+   "expected": true
+  },
+  {
+   "text": "SERVER_ERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix serverXerror suffix",
+   "expected": true
+  },
+  {
+   "text": "SERVERXERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix server\nerror suffix",
+   "expected": false
+  },
+  {
+   "text": "SERVER\nERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix server\rerror suffix",
+   "expected": false
+  },
+  {
+   "text": "SERVER\rERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix server\u2028error suffix",
+   "expected": false
+  },
+  {
+   "text": "SERVER\u2028ERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix server\ud83d\udcbberror suffix",
+   "expected": false
+  },
+  {
+   "text": "SERVER\ud83d\udcbbERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix internalerror suffix",
+   "expected": true
+  },
+  {
+   "text": "INTERNALERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix internal error suffix",
+   "expected": true
+  },
+  {
+   "text": "INTERNAL ERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix internal_error suffix",
+   "expected": true
+  },
+  {
+   "text": "INTERNAL_ERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix internalXerror suffix",
+   "expected": true
+  },
+  {
+   "text": "INTERNALXERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix internal\nerror suffix",
+   "expected": false
+  },
+  {
+   "text": "INTERNAL\nERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix internal\rerror suffix",
+   "expected": false
+  },
+  {
+   "text": "INTERNAL\rERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix internal\u2028error suffix",
+   "expected": false
+  },
+  {
+   "text": "INTERNAL\u2028ERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix internal\ud83d\udcbberror suffix",
+   "expected": false
+  },
+  {
+   "text": "INTERNAL\ud83d\udcbbERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix providerreturnederror suffix",
+   "expected": true
+  },
+  {
+   "text": "PROVIDERRETURNEDERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix provider returned error suffix",
+   "expected": true
+  },
+  {
+   "text": "PROVIDER RETURNED ERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix provider_returned_error suffix",
+   "expected": true
+  },
+  {
+   "text": "PROVIDER_RETURNED_ERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix providerXreturnedXerror suffix",
+   "expected": true
+  },
+  {
+   "text": "PROVIDERXRETURNEDXERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix provider\nreturned\nerror suffix",
+   "expected": false
+  },
+  {
+   "text": "PROVIDER\nRETURNED\nERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix provider\rreturned\rerror suffix",
+   "expected": false
+  },
+  {
+   "text": "PROVIDER\rRETURNED\rERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix provider\u2028returned\u2028error suffix",
+   "expected": false
+  },
+  {
+   "text": "PROVIDER\u2028RETURNED\u2028ERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix provider\ud83d\udcbbreturned\ud83d\udcbberror suffix",
+   "expected": false
+  },
+  {
+   "text": "PROVIDER\ud83d\udcbbRETURNED\ud83d\udcbbERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix exceeded request buffer limit while retrying upstream suffix",
+   "expected": true
+  },
+  {
+   "text": "EXCEEDED REQUEST BUFFER LIMIT WHILE RETRYING UPSTREAM",
+   "expected": true
+  },
+  {
+   "text": "prefix networkerror suffix",
+   "expected": true
+  },
+  {
+   "text": "NETWORKERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix network error suffix",
+   "expected": true
+  },
+  {
+   "text": "NETWORK ERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix network_error suffix",
+   "expected": true
+  },
+  {
+   "text": "NETWORK_ERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix networkXerror suffix",
+   "expected": true
+  },
+  {
+   "text": "NETWORKXERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix network\nerror suffix",
+   "expected": false
+  },
+  {
+   "text": "NETWORK\nERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix network\rerror suffix",
+   "expected": false
+  },
+  {
+   "text": "NETWORK\rERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix network\u2028error suffix",
+   "expected": false
+  },
+  {
+   "text": "NETWORK\u2028ERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix network\ud83d\udcbberror suffix",
+   "expected": false
+  },
+  {
+   "text": "NETWORK\ud83d\udcbbERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix connectionerror suffix",
+   "expected": true
+  },
+  {
+   "text": "CONNECTIONERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix connection error suffix",
+   "expected": true
+  },
+  {
+   "text": "CONNECTION ERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix connection_error suffix",
+   "expected": true
+  },
+  {
+   "text": "CONNECTION_ERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix connectionXerror suffix",
+   "expected": true
+  },
+  {
+   "text": "CONNECTIONXERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix connection\nerror suffix",
+   "expected": false
+  },
+  {
+   "text": "CONNECTION\nERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix connection\rerror suffix",
+   "expected": false
+  },
+  {
+   "text": "CONNECTION\rERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix connection\u2028error suffix",
+   "expected": false
+  },
+  {
+   "text": "CONNECTION\u2028ERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix connection\ud83d\udcbberror suffix",
+   "expected": false
+  },
+  {
+   "text": "CONNECTION\ud83d\udcbbERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix connectionrefused suffix",
+   "expected": true
+  },
+  {
+   "text": "CONNECTIONREFUSED",
+   "expected": true
+  },
+  {
+   "text": "prefix connection refused suffix",
+   "expected": true
+  },
+  {
+   "text": "CONNECTION REFUSED",
+   "expected": true
+  },
+  {
+   "text": "prefix connection_refused suffix",
+   "expected": true
+  },
+  {
+   "text": "CONNECTION_REFUSED",
+   "expected": true
+  },
+  {
+   "text": "prefix connectionXrefused suffix",
+   "expected": true
+  },
+  {
+   "text": "CONNECTIONXREFUSED",
+   "expected": true
+  },
+  {
+   "text": "prefix connection\nrefused suffix",
+   "expected": false
+  },
+  {
+   "text": "CONNECTION\nREFUSED",
+   "expected": false
+  },
+  {
+   "text": "prefix connection\rrefused suffix",
+   "expected": false
+  },
+  {
+   "text": "CONNECTION\rREFUSED",
+   "expected": false
+  },
+  {
+   "text": "prefix connection\u2028refused suffix",
+   "expected": false
+  },
+  {
+   "text": "CONNECTION\u2028REFUSED",
+   "expected": false
+  },
+  {
+   "text": "prefix connection\ud83d\udcbbrefused suffix",
+   "expected": false
+  },
+  {
+   "text": "CONNECTION\ud83d\udcbbREFUSED",
+   "expected": false
+  },
+  {
+   "text": "prefix connectionlost suffix",
+   "expected": true
+  },
+  {
+   "text": "CONNECTIONLOST",
+   "expected": true
+  },
+  {
+   "text": "prefix connection lost suffix",
+   "expected": true
+  },
+  {
+   "text": "CONNECTION LOST",
+   "expected": true
+  },
+  {
+   "text": "prefix connection_lost suffix",
+   "expected": true
+  },
+  {
+   "text": "CONNECTION_LOST",
+   "expected": true
+  },
+  {
+   "text": "prefix connectionXlost suffix",
+   "expected": true
+  },
+  {
+   "text": "CONNECTIONXLOST",
+   "expected": true
+  },
+  {
+   "text": "prefix connection\nlost suffix",
+   "expected": false
+  },
+  {
+   "text": "CONNECTION\nLOST",
+   "expected": false
+  },
+  {
+   "text": "prefix connection\rlost suffix",
+   "expected": false
+  },
+  {
+   "text": "CONNECTION\rLOST",
+   "expected": false
+  },
+  {
+   "text": "prefix connection\u2028lost suffix",
+   "expected": false
+  },
+  {
+   "text": "CONNECTION\u2028LOST",
+   "expected": false
+  },
+  {
+   "text": "prefix connection\ud83d\udcbblost suffix",
+   "expected": false
+  },
+  {
+   "text": "CONNECTION\ud83d\udcbbLOST",
+   "expected": false
+  },
+  {
+   "text": "prefix other side closed suffix",
+   "expected": true
+  },
+  {
+   "text": "OTHER SIDE CLOSED",
+   "expected": true
+  },
+  {
+   "text": "prefix fetch failed suffix",
+   "expected": true
+  },
+  {
+   "text": "FETCH FAILED",
+   "expected": true
+  },
+  {
+   "text": "prefix getaddrinfo suffix",
+   "expected": true
+  },
+  {
+   "text": "GETADDRINFO",
+   "expected": true
+  },
+  {
+   "text": "prefix ENOTFOUND suffix",
+   "expected": true
+  },
+  {
+   "text": "ENOTFOUND",
+   "expected": true
+  },
+  {
+   "text": "prefix EAI_AGAIN suffix",
+   "expected": true
+  },
+  {
+   "text": "EAI_AGAIN",
+   "expected": true
+  },
+  {
+   "text": "prefix upstreamconnect suffix",
+   "expected": true
+  },
+  {
+   "text": "UPSTREAMCONNECT",
+   "expected": true
+  },
+  {
+   "text": "prefix upstream connect suffix",
+   "expected": true
+  },
+  {
+   "text": "UPSTREAM CONNECT",
+   "expected": true
+  },
+  {
+   "text": "prefix upstream_connect suffix",
+   "expected": true
+  },
+  {
+   "text": "UPSTREAM_CONNECT",
+   "expected": true
+  },
+  {
+   "text": "prefix upstreamXconnect suffix",
+   "expected": true
+  },
+  {
+   "text": "UPSTREAMXCONNECT",
+   "expected": true
+  },
+  {
+   "text": "prefix upstream\nconnect suffix",
+   "expected": false
+  },
+  {
+   "text": "UPSTREAM\nCONNECT",
+   "expected": false
+  },
+  {
+   "text": "prefix upstream\rconnect suffix",
+   "expected": false
+  },
+  {
+   "text": "UPSTREAM\rCONNECT",
+   "expected": false
+  },
+  {
+   "text": "prefix upstream\u2028connect suffix",
+   "expected": false
+  },
+  {
+   "text": "UPSTREAM\u2028CONNECT",
+   "expected": false
+  },
+  {
+   "text": "prefix upstream\ud83d\udcbbconnect suffix",
+   "expected": false
+  },
+  {
+   "text": "UPSTREAM\ud83d\udcbbCONNECT",
+   "expected": false
+  },
+  {
+   "text": "prefix reset before headers suffix",
+   "expected": true
+  },
+  {
+   "text": "RESET BEFORE HEADERS",
+   "expected": true
+  },
+  {
+   "text": "prefix socket hang up suffix",
+   "expected": true
+  },
+  {
+   "text": "SOCKET HANG UP",
+   "expected": true
+  },
+  {
+   "text": "prefix socket connection was closed suffix",
+   "expected": true
+  },
+  {
+   "text": "SOCKET CONNECTION WAS CLOSED",
+   "expected": true
+  },
+  {
+   "text": "prefix time out suffix",
+   "expected": true
+  },
+  {
+   "text": "TIME OUT",
+   "expected": true
+  },
+  {
+   "text": "prefix timed out suffix",
+   "expected": true
+  },
+  {
+   "text": "TIMED OUT",
+   "expected": true
+  },
+  {
+   "text": "prefix timeout suffix",
+   "expected": true
+  },
+  {
+   "text": "TIMEOUT",
+   "expected": true
+  },
+  {
+   "text": "prefix terminated suffix",
+   "expected": true
+  },
+  {
+   "text": "TERMINATED",
+   "expected": true
+  },
+  {
+   "text": "prefix websocketclosed suffix",
+   "expected": true
+  },
+  {
+   "text": "WEBSOCKETCLOSED",
+   "expected": true
+  },
+  {
+   "text": "prefix websocket closed suffix",
+   "expected": true
+  },
+  {
+   "text": "WEBSOCKET CLOSED",
+   "expected": true
+  },
+  {
+   "text": "prefix websocket_closed suffix",
+   "expected": true
+  },
+  {
+   "text": "WEBSOCKET_CLOSED",
+   "expected": true
+  },
+  {
+   "text": "prefix websocketXclosed suffix",
+   "expected": true
+  },
+  {
+   "text": "WEBSOCKETXCLOSED",
+   "expected": true
+  },
+  {
+   "text": "prefix websocket\nclosed suffix",
+   "expected": false
+  },
+  {
+   "text": "WEBSOCKET\nCLOSED",
+   "expected": false
+  },
+  {
+   "text": "prefix websocket\rclosed suffix",
+   "expected": false
+  },
+  {
+   "text": "WEBSOCKET\rCLOSED",
+   "expected": false
+  },
+  {
+   "text": "prefix websocket\u2028closed suffix",
+   "expected": false
+  },
+  {
+   "text": "WEBSOCKET\u2028CLOSED",
+   "expected": false
+  },
+  {
+   "text": "prefix websocket\ud83d\udcbbclosed suffix",
+   "expected": false
+  },
+  {
+   "text": "WEBSOCKET\ud83d\udcbbCLOSED",
+   "expected": false
+  },
+  {
+   "text": "prefix websocketerror suffix",
+   "expected": true
+  },
+  {
+   "text": "WEBSOCKETERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix websocket error suffix",
+   "expected": true
+  },
+  {
+   "text": "WEBSOCKET ERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix websocket_error suffix",
+   "expected": true
+  },
+  {
+   "text": "WEBSOCKET_ERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix websocketXerror suffix",
+   "expected": true
+  },
+  {
+   "text": "WEBSOCKETXERROR",
+   "expected": true
+  },
+  {
+   "text": "prefix websocket\nerror suffix",
+   "expected": false
+  },
+  {
+   "text": "WEBSOCKET\nERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix websocket\rerror suffix",
+   "expected": false
+  },
+  {
+   "text": "WEBSOCKET\rERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix websocket\u2028error suffix",
+   "expected": false
+  },
+  {
+   "text": "WEBSOCKET\u2028ERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix websocket\ud83d\udcbberror suffix",
+   "expected": false
+  },
+  {
+   "text": "WEBSOCKET\ud83d\udcbbERROR",
+   "expected": false
+  },
+  {
+   "text": "prefix ended without suffix",
+   "expected": true
+  },
+  {
+   "text": "ENDED WITHOUT",
+   "expected": true
+  },
+  {
+   "text": "prefix stream ended before message_stop suffix",
+   "expected": true
+  },
+  {
+   "text": "STREAM ENDED BEFORE MESSAGE_STOP",
+   "expected": true
+  },
+  {
+   "text": "prefix stream ended before a terminal response event suffix",
+   "expected": true
+  },
+  {
+   "text": "STREAM ENDED BEFORE A TERMINAL RESPONSE EVENT",
+   "expected": true
+  },
+  {
+   "text": "prefix http2 request did not get a response suffix",
+   "expected": true
+  },
+  {
+   "text": "HTTP2 REQUEST DID NOT GET A RESPONSE",
+   "expected": true
+  },
+  {
+   "text": "prefix retry delay suffix",
+   "expected": true
+  },
+  {
+   "text": "RETRY DELAY",
+   "expected": true
+  },
+  {
+   "text": "prefix you can retry your request suffix",
+   "expected": true
+  },
+  {
+   "text": "YOU CAN RETRY YOUR REQUEST",
+   "expected": true
+  },
+  {
+   "text": "prefix try your request again suffix",
+   "expected": true
+  },
+  {
+   "text": "TRY YOUR REQUEST AGAIN",
+   "expected": true
+  },
+  {
+   "text": "prefix please retry your request suffix",
+   "expected": true
+  },
+  {
+   "text": "PLEASE RETRY YOUR REQUEST",
+   "expected": true
+  },
+  {
+   "text": "prefix ResourceExhausted suffix",
+   "expected": true
+  },
+  {
+   "text": "RESOURCEEXHAUSTED",
+   "expected": true
+  },
+  {
+   "text": "GoUsageLimitError overloaded",
+   "expected": false
+  },
+  {
+   "text": "overloaded GOUSAGELIMITERROR",
+   "expected": false
+  },
+  {
+   "text": "GoUsageLimitError 503",
+   "expected": false
+  },
+  {
+   "text": "503 GOUSAGELIMITERROR",
+   "expected": false
+  },
+  {
+   "text": "GoUsageLimitError ResourceExhausted",
+   "expected": false
+  },
+  {
+   "text": "ResourceExhausted GOUSAGELIMITERROR",
+   "expected": false
+  },
+  {
+   "text": "FreeUsageLimitError overloaded",
+   "expected": false
+  },
+  {
+   "text": "overloaded FREEUSAGELIMITERROR",
+   "expected": false
+  },
+  {
+   "text": "FreeUsageLimitError 503",
+   "expected": false
+  },
+  {
+   "text": "503 FREEUSAGELIMITERROR",
+   "expected": false
+  },
+  {
+   "text": "FreeUsageLimitError ResourceExhausted",
+   "expected": false
+  },
+  {
+   "text": "ResourceExhausted FREEUSAGELIMITERROR",
+   "expected": false
+  },
+  {
+   "text": "Monthly usage limit reached overloaded",
+   "expected": false
+  },
+  {
+   "text": "overloaded MONTHLY USAGE LIMIT REACHED",
+   "expected": false
+  },
+  {
+   "text": "Monthly usage limit reached 503",
+   "expected": false
+  },
+  {
+   "text": "503 MONTHLY USAGE LIMIT REACHED",
+   "expected": false
+  },
+  {
+   "text": "Monthly usage limit reached ResourceExhausted",
+   "expected": false
+  },
+  {
+   "text": "ResourceExhausted MONTHLY USAGE LIMIT REACHED",
+   "expected": false
+  },
+  {
+   "text": "available balance overloaded",
+   "expected": false
+  },
+  {
+   "text": "overloaded AVAILABLE BALANCE",
+   "expected": false
+  },
+  {
+   "text": "available balance 503",
+   "expected": false
+  },
+  {
+   "text": "503 AVAILABLE BALANCE",
+   "expected": false
+  },
+  {
+   "text": "available balance ResourceExhausted",
+   "expected": false
+  },
+  {
+   "text": "ResourceExhausted AVAILABLE BALANCE",
+   "expected": false
+  },
+  {
+   "text": "insufficient_quota overloaded",
+   "expected": false
+  },
+  {
+   "text": "overloaded INSUFFICIENT_QUOTA",
+   "expected": false
+  },
+  {
+   "text": "insufficient_quota 503",
+   "expected": false
+  },
+  {
+   "text": "503 INSUFFICIENT_QUOTA",
+   "expected": false
+  },
+  {
+   "text": "insufficient_quota ResourceExhausted",
+   "expected": false
+  },
+  {
+   "text": "ResourceExhausted INSUFFICIENT_QUOTA",
+   "expected": false
+  },
+  {
+   "text": "out of budget overloaded",
+   "expected": false
+  },
+  {
+   "text": "overloaded OUT OF BUDGET",
+   "expected": false
+  },
+  {
+   "text": "out of budget 503",
+   "expected": false
+  },
+  {
+   "text": "503 OUT OF BUDGET",
+   "expected": false
+  },
+  {
+   "text": "out of budget ResourceExhausted",
+   "expected": false
+  },
+  {
+   "text": "ResourceExhausted OUT OF BUDGET",
+   "expected": false
+  },
+  {
+   "text": "quota exceeded overloaded",
+   "expected": false
+  },
+  {
+   "text": "overloaded QUOTA EXCEEDED",
+   "expected": false
+  },
+  {
+   "text": "quota exceeded 503",
+   "expected": false
+  },
+  {
+   "text": "503 QUOTA EXCEEDED",
+   "expected": false
+  },
+  {
+   "text": "quota exceeded ResourceExhausted",
+   "expected": false
+  },
+  {
+   "text": "ResourceExhausted QUOTA EXCEEDED",
+   "expected": false
+  },
+  {
+   "text": "billing overloaded",
+   "expected": false
+  },
+  {
+   "text": "overloaded BILLING",
+   "expected": false
+  },
+  {
+   "text": "billing 503",
+   "expected": false
+  },
+  {
+   "text": "503 BILLING",
+   "expected": false
+  },
+  {
+   "text": "billing ResourceExhausted",
+   "expected": false
+  },
+  {
+   "text": "ResourceExhausted BILLING",
+   "expected": false
+  }
+ ],
+ "provider_requests": 0,
+ "scope": "Complete authenticated Pi isRetryableAssistantError and its original patterns; failed-message text only, without HTTP/provider or context policy."
+}

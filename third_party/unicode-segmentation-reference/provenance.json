@@ -1,0 +1,35 @@
+{
+  "scope": "Authenticated original Unicode-segmentation 1.13.3 sources, manifests, test data and MIT/Apache notices for cursor reset and sentence hint corrections. Broader rights/audit review remains separate.",
+  "package": {
+    "name": "unicode-segmentation",
+    "version": "1.13.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "checksum": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8"
+  },
+  "sources": {
+    "src/grapheme.rs": {
+      "sha256": "730d50fb3d2858840e61ed3805a67336fd0b02c0e6bb9192306511ae6adfdbb3"
+    },
+    "src/sentence.rs": {
+      "sha256": "7fe9496fbd694f335359be8ccd12980680e880cbf40b61141bbfb9f95e8b589d"
+    },
+    "Cargo.toml": {
+      "sha256": "86f0e8158aae32d3791f182cf50131f678462da65a713b18cab6c0b5638f1a50"
+    },
+    "Cargo.toml.orig": {
+      "sha256": "af7b6699725f8ae6a3f4bed18b3dafd35e5f90c1851f09362b62f6354cb1d690"
+    },
+    "COPYRIGHT": {
+      "sha256": "23860c2a7b5d96b21569afedf033469bab9fe14a1b24a35068b8641c578ce24d"
+    },
+    "LICENSE-MIT": {
+      "sha256": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0"
+    },
+    "LICENSE-APACHE": {
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "tests/testdata/mod.rs": {
+      "sha256": "52b9609d96660413c21f51e8f9d15667213f628c05b7c228e54585865bd4c373"
+    }
+  }
+}

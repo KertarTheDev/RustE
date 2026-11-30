@@ -1,0 +1,213 @@
+Plain Text	text.plain	txt
+ASP	source.asp	asa
+HTML (ASP)	text.html.asp	asp
+ActionScript	source.actionscript.2	as
+AppleScript	source.applescript	applescript,script editor
+Batch File	source.dosbatch	bat,cmd
+NAnt Build File	source.nant-build	build
+C#	source.cs	cs,csx
+C++	source.c++	cpp,cc,cp,cxx,c++,C,h,hh,hpp,hxx,h++,inl,ipp
+C	source.c	c,h
+CSS	source.css	css,css.erb,css.liquid
+Clojure	source.clojure	clj,cljc,cljs,edn
+D	source.d	d,di
+DMD Output	source.build_output.dmd	
+Diff	source.diff	diff,patch
+Erlang	source.erlang	erl,hrl,Emakefile,emakefile,escript
+HTML (Erlang)	text.html.erlang	yaws
+Git Attributes	text.git.attributes	attributes,gitattributes,.gitattributes
+Git Commit	text.git.commit	COMMIT_EDITMSG,MERGE_MSG,TAG_EDITMSG
+Git Common	text.git.common	
+Git Config	text.git.config	gitconfig,.gitconfig,.gitmodules
+Git Ignore	text.git.ignore	exclude,gitignore,.gitignore
+Git Link	text.git.link	.git
+Git Log	text.git.log	gitlog
+Git Mailmap	text.git.mailmap	.mailmap,mailmap
+Git Rebase Todo	text.git.rebase	git-rebase-todo
+Go	source.go	go
+Graphviz (DOT)	source.dot	dot,DOT,gv
+Groovy	source.groovy	groovy,gvy,gradle,Jenkinsfile
+HTML	text.html.basic	html,htm,shtml,xhtml
+Haskell	source.haskell	hs
+Literate Haskell	text.tex.latex.haskell	lhs
+JSON	source.json	json,sublime-settings,sublime-menu,sublime-keymap,sublime-mousemap,sublime-theme,sublime-build,sublime-project,sublime-completions,sublime-commands,sublime-macro,sublime-color-scheme,ipynb,Pipfile.lock
+Java Server Page (JSP)	text.html.jsp	jsp
+Java	source.java	java,bsh
+Javadoc	text.html.javadoc	
+Java Properties	source.java-props	properties
+JavaScript	source.js	js,htc
+Regular Expressions (Javascript)	source.regexp.js	
+BibTeX	text.bibtex	bib
+LaTeX Log	text.log.latex	
+LaTeX	text.tex.latex	tex,ltx
+TeX	text.tex	sty,cls
+Lisp	source.lisp	lisp,cl,clisp,l,mud,el,scm,ss,lsp,fasl,sld
+Lua	source.lua	lua
+Make Output	source.build_output	
+Makefile	source.makefile	make,GNUmakefile,makefile,Makefile,makefile.am,Makefile.am,makefile.in,Makefile.in,OCamlMakefile,mak,mk
+Markdown	text.html.markdown	md,mdown,markdown,markdn
+MultiMarkdown	text.html.markdown.multimarkdown	
+MATLAB	source.matlab	matlab
+OCaml	source.ocaml	ml,mli
+OCamllex	source.ocamllex	mll
+OCamlyacc	source.ocamlyacc	mly
+camlp4	source.camlp4.ocaml	
+Objective-C++	source.objc++	mm,M,h
+Objective-C	source.objc	m,h
+PHP Source	source.php	
+PHP	embedding.php	php,php3,php4,php5,php7,phps,phpt,phtml
+Regular Expressions (PHP)	source.regexp.php	
+Pascal	source.pascal	pas,p,dpr
+Perl	source.perl	pl,pc,pm,pmc,pod,t
+Python	source.python	py,py3,pyw,pyi,pyx,pyx.in,pxd,pxd.in,pxi,pxi.in,rpy,cpy,SConstruct,Sconstruct,sconstruct,SConscript,gyp,gypi,Snakefile,vpy,wscript,bazel,bzl
+Regular Expressions (Python)	source.regexp.python	
+R Console	source.r-console	
+R	source.r	R,r,Rprofile
+Rd (R Documentation)	text.tex.latex.rd	rd
+HTML (Rails)	text.html.ruby	rails,rhtml,erb,html.erb
+JavaScript (Rails)	source.js.rails	js.erb
+Ruby Haml	text.haml	haml,sass
+Ruby on Rails	source.ruby.rails	rxml,builder
+SQL (Rails)	source.sql.ruby	erbsql,sql.erb
+Regular Expression	source.regexp	re
+reStructuredText	text.restructuredtext	rst,rest
+Ruby	source.ruby	rb,Appfile,Appraisals,Berksfile,Brewfile,capfile,cgi,Cheffile,config.ru,Deliverfile,Fastfile,fcgi,Gemfile,gemspec,Guardfile,irbrc,jbuilder,Podfile,podspec,prawn,rabl,rake,Rakefile,Rantfile,rbx,rjs,ruby.rail,Scanfile,simplecov,Snapfile,thor,Thorfile,Vagrantfile
+Cargo Build Results	source.build_results	
+Rust	source.rust	rs
+SQL	source.sql	sql,ddl,dml
+Scala	source.scala	scala,sbt,sc
+Bourne Again Shell (bash)	source.shell.bash	sh,bash,zsh,ash,.bash_aliases,.bash_completions,.bash_functions,.bash_login,.bash_logout,.bash_profile,.bash_variables,.bashrc,.profile,.textmate_init,.zlogin,.zlogout,.zprofile,.zshenv,.zshrc,PKGBUILD,ebuild,eclass
+Shell-Unix-Generic	source.shell	
+commands-builtin-shell-bash	commands.builtin.shell.bash	
+HTML (Tcl)	text.html.tcl	adp
+Tcl	source.tcl	tcl
+Textile	text.html.textile	textile
+XML	text.xml	xml,xsd,xslt,tld,dtml,rng,rss,opml,svg,xaml
+YAML	source.yaml	yaml,yml,sublime-syntax
+AWK	source.awk	awk
+Ada	source.ada	adb,ads,gpr
+Apache Conf	source.apacheconf	envvars,htaccess,HTACCESS,htgroups,HTGROUPS,htpasswd,HTPASSWD,.htaccess,.HTACCESS,.htgroups,.HTGROUPS,.htpasswd,.HTPASSWD
+AsciiDoc (Asciidoctor)	text.asciidoc	adoc,ad,asciidoc
+x86_64 Assembly	source.asm.x86_64	yasm,nasm,asm,inc,mac
+CFML	embedding.cfml	cfml,cfm,cfc
+CFML Script (Tags)	source.cfml.script.tags	
+CFML Script	source.cfml.script	
+TestBox	testbox	
+CMake C Header	source.cmake.config.c	h.in
+CMake C++ Header	source.cmake.config.c++	hh.in,hpp.in,hxx.in,h++.in
+CMake	source.cmake	CMakeLists.txt,cmake
+CMakeCache	source.cmakecache	CMakeCache.txt
+CMakeCommands	commands.builtin.cmake	
+Comma Separated Values	text.csv.comma	
+Pipe Separated Values	text.csv.pipe	
+Semi-Colon Separated Values	text.csv.semi-colon	
+Separated Values	text.csv	csv
+Tab Separated Values	text.csv.tab	tsv
+Cabal	source.cabal	cabal
+CoffeeScript	source.coffee	coffee,Cakefile,coffee.erb,cson
+CpuInfo	source.cpuinfo	cpuinfo
+Crontab	source.crontab	tab,crontab,cron.d
+Crystal	source.crystal	cr
+Dart	source.dart	dart
+Dockerfile (with bash)	source.dockerfile.bash	
+Dockerfile	source.dockerfile	Dockerfile,dockerfile,.Dockerfile
+DotENV	source.env	.env,.env.dist,.env.local,.env.sample,.env.example,.env.template,.env.test,.env.test.local,.env.testing,.env.dev,.env.development,.env.development.local,.env.prod,.env.production,.env.production.local,.env.dusk.local,.env.staging,.env.default,.env.defaults,.envrc,.flaskenv,env,env.example,env.sample,env.template
+Elixir	source.elixir	ex,exs
+HTML (EEx)	text.html.elixir	html.eex,html.leex
+Elm Compile Messages	text.html.mediawiki.elm-build-output	
+Elm Documentation	text.html.mediawiki.elm-documentation	
+Elm	source.elm	elm
+Email	text.eml	eml,msg,mbx,mboxz
+F#	source.fsharp	fs,fsi,fsx
+Fish	source.shell.fish	fish
+Fortran (Fixed Form)	source.fixedform-fortran	f,F,f77,F77,for,FOR,fpp,FPP
+Fortran (Modern)	source.modern-fortran	f90,F90,f95,F95,f03,F03,f08,F08
+Fortran Namelist	source.fortran-namelist	namelist
+GFortran Build Results	source.gfortran-build	
+OpenMP (Fortran)	source.openmp	
+fstab	source.fstab	fstab,crypttab,mtab
+GDScript (Godot Engine)	source.gdscript	gd
+GLSL	source.glsl	vs,fs,gs,vsh,fsh,gsh,vshader,fshader,gshader,vert,frag,geom,tesc,tese,comp,glsl,mesh,task,rgen,rint,rahit,rchit,rmiss,rcall
+Gomod	source.gomod	go.mod,go.work
+Gosum	source.gosum	go.sum
+GraphQL	source.graphql	graphql,graphqls,gql
+Groff/troff	text.groff	groff,troff,1,2,3,4,5,6,7,8,9
+group	source.group	group
+HTML (Twig)	text.html.twig	twig,html.twig
+INI	source.ini	ini,INI,inf,INF,reg,REG,lng,cfg,CFG,desktop,url,URL,.editorconfig,.coveragerc,.pylintrc,.gitlint,.hgrc,hgrc
+Idris	source.idris2	idr
+HTML (Jinja2)	text.html.jinja2	htm.j2,html.j2,xhtml.j2,xml.j2
+Jinja2	source.jinja2	j2,jinja2,jinja
+jsonnet	source.jsonnet	jsonnet,libsonnet,libjsonnet
+Julia	source.julia	jl
+Kotlin	source.Kotlin	kt,kts
+Less	source.less	less,css.less
+LLVM	source.llvm	ll
+Lean 4	source.lean4	lean
+LiveScript	source.livescript	ls,Slakefile,ls.erb
+Manpage	source.man	man
+MediawikerPanel	text.html.mediawiki	
+MediaWiki	text.html.mediawiki	mediawiki,wikipedia,wiki
+MemInfo	source.meminfo	meminfo
+NSIS	source.nsis	nsi,nsh,bnsi,bnsh,nsdinc
+nginx	source.nginx	conf.erb,conf,nginx.conf,mime.types,fastcgi_params,scgi_params,uwsgi_params
+Nim	source.nim	nim,nims,nimble
+Ninja	source.ninja	ninja
+Nix	source.nix	nix
+orgmode	text.orgmode	org
+passwd	source.passwd	passwd
+Protocol Buffer	source.proto	proto,protobuf,protodevel
+Protocol Buffer (TEXT)	text.prototxt	pb.txt,proto.text,textpb,pbtxt,prototxt,textproto
+Puppet	source.puppet	pp,epp
+PureScript	source.purescript	purs
+QML	source.qml	qml,qmlproject
+Racket	source.racket	rkt
+Rego	source.rego	rego
+Requirements.txt	source.requirements-txt	requirements.txt,requirements.in,pip
+resolv	source.resolv	resolv.conf
+Robot Framework	source.robot	robot,resource
+SCSS	source.scss	scss
+Sass	source.sass	sass
+SML	source.sml	sml,cm,sig
+Ruby Slim	text.slim	slim,skim
+VHDL	source.vhdl	vhd,vhdl,vho,vht
+Navigational Bar VHDL	text.hierarchy-vhdl	
+Strace	source.strace	strace
+Stylus	source.stylus	styl,stylus
+Solidity	source.solidity	sol
+Vyper	source.vyper	vy
+JQ	source.jq	jq
+Svelte	text.html.svelte	svlt,svelte
+Swift	source.swift	swift
+SystemVerilog	source.systemverilog	sv,v,svh,vh
+Navigational Bar SV	text.hierarchy-systemverilog	
+TOML	source.toml	toml,tml,Cargo.lock,Gopkg.lock,Pipfile,pdm.lock,poetry.lock,uv.lock
+JSON (Terraform)	source.json.terraform	tfstate
+Terraform	source.terraform	tf,tfvars,hcl
+Todo.txt	text.todotxt	todo.txt,done.txt
+TypeScript	source.ts	ts,mts,cts
+TypeScriptReact	source.tsx	tsx
+Verilog	source.verilog	v,V
+VimL	source.viml	vim,vimrc,gvimrc,.vimrc,.gvimrc,.exrc,.nvimrc,_vimrc,_gvimrc,_exrc
+Vue Component	text.html.vue	vue
+Zig	source.zig	zig,zon
+debsources	text.apt-source-list	sources.list
+Command Help	text.cmd-help	cmd-help,help
+gnuplot	source.gnuplot	gp,gpl,gnuplot,gnu,plot,plt
+HTTP Request and Response	text.http-request-response	http
+log	text.log	log
+Highlight non-printables	whitespace	show-nonprintable
+Authorized Keys	text.authorized_keys	authorized_keys,pub,authorized_keys2
+Known Hosts	text.known_hosts	known_hosts,known_hosts.old
+Private Key	source.ssh.private-key	
+SSH Common	text.ssh.common	
+SSH Config	source.ssh_config	ssh_config
+SSH Crypto	text.ssh.crypto	
+SSHD Config	source.sshd_config	sshd_config
+Odin	source.odin	odin
+syslog	text.log.syslog	syslog
+Typst Build Results	text.build-results.typst	
+Typst	text.typst	typ
+Typst Code	source.typst	
+varlink	source.varlink	varlink
+WGSL	source.wgsl	wgsl

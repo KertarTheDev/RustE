@@ -1,0 +1,46 @@
+{
+  "name": "unicode-width",
+  "version": "0.2.2",
+  "source": "registry+https://github.com/rust-lang/crates.io-index",
+  "checksum": "b4ac048d71ede7ee76d585517add45da530660ef4390e49b098733c6e897f254",
+  "dependencies": [],
+  "path": "third_party/unicode-width",
+  "upstream_files": {
+    ".cargo_vcs_info.json": "2b3ffdf5745bce739a2d8c7c277074ec5f1753df8323746cc012ca2c2fe2d0b0",
+    ".gitignore": "e9027beb32f3585907ae93f64fffc0c006a532ebacb3d1309986c22c17534468",
+    "COPYRIGHT": "23860c2a7b5d96b21569afedf033469bab9fe14a1b24a35068b8641c578ce24d",
+    "Cargo.lock": "45226010138cfb5b7eae51e9557dcf91a2e7ad67d4edd4c771798c1100e82a13",
+    "Cargo.toml": "dbf0a72e293238d87afd46f58ba597408f40c86e372a1d0b271c89fb4c3639c4",
+    "Cargo.toml.orig": "89226314e939630cee63bbcaadb4710c9809e57a3117853fb8d443f0641563f1",
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0",
+    "README.md": "dfa01289d67d1c12e44bb4d388501f2c58e386a3a34cac52b558957c7a25dae9",
+    "benches/benches.rs": "066d361583f911883791fd313c02556a2faf2854470dbbae328a6513ae035bb6",
+    "scripts/unicode.py": "c0d9718de758d5729cef3def36cf9fa2c853b53cffd28fc2471ae694db04ba77",
+    "src/lib.rs": "be8917e1a821806c0ce7a392564c72731a5f7d02155429a37b08571ad246a0bf",
+    "src/tables.rs": "4c3e673da24634c269562ca4d3652b494542c78cafe56da69d23df9178adffd4",
+    "tests/emoji-test.txt": "1d8a944f88d7952f7ef7c5167fef3c67995bcae24543949710231b03a201acda",
+    "tests/tests.rs": "10c40454f79c2b66ea99d2924df62c8afc3e13fb8cea835883d3c458b8076204"
+  },
+  "modified_files": {
+    "scripts/unicode.py": {
+      "sha256": "a0beb2eb86e88eff9d0e87433a5407ea1eb19567a7035cdc943f98fa6b6cf3eb",
+      "reason": "Parenthesize the selected variation bit before clearing competing flags; keep generator synchronized."
+    },
+    "src/tables.rs": {
+      "sha256": "38256657ec97db3cca647e30355c0321c3c7bbd6723799616c42d2a7f507b862",
+      "reason": "Parenthesize the selected variation bit before clearing competing flags; keep generator synchronized."
+    },
+    "tests/tests.rs": {
+      "sha256": "24b477f579fffc4650a6ca1a4e95cd98e647b6002b344ade70cbc008c542ff03",
+      "reason": "Permanent Arabic selector-pair/triple and non-Arabic ligature regressions."
+    }
+  },
+  "added_files": {
+    "LICENSE-UNICODE": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+  },
+  "patch_sha256": "3e88a718ae768b54d757eb29a7ebb77eb588bd2c5e8a4485e002af4ae48b1c7d",
+  "reference": "third_party/unicode-width-reference/provenance.json",
+  "reference_sha256": "e545f56d08022e0996c095c548cc81642d43db80e859488441871eb5a42f34bf",
+  "scope": "Selected width correction with synchronized generator, permanent regressions and prominent local-change notices. Complete packaged Rust/manifest and generator/data reading is recorded in docs/reviews/unicode-width-source-reading-2026-11-15.json; whole parent/platform/font/rights/release review remains separate."
+}

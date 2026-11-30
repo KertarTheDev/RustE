@@ -1,0 +1,95 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -834,7 +834,13 @@
+     where
+         P: FnMut(&DirEntry) -> bool,
+     {
+-        FilterEntry { it: self, predicate }
++        let contents_first = self.opts.contents_first;
++        FilterEntry {
++            it: self,
++            predicate,
++            skip: IntoIter::skip_current_dir,
++            contents_first,
++        }
+     }
+ 
+     fn handle_entry(
+@@ -1055,10 +1061,13 @@
+ pub struct FilterEntry<I, P> {
+     it: I,
+     predicate: P,
+-}
+-
+-impl<P> Iterator for FilterEntry<IntoIter, P>
++    skip: fn(&mut I),
++    contents_first: bool,
++}
++
++impl<I, P> Iterator for FilterEntry<I, P>
+ where
++    I: Iterator<Item = Result<DirEntry>>,
+     P: FnMut(&DirEntry) -> bool,
+ {
+     type Item = Result<DirEntry>;
+@@ -1076,8 +1085,8 @@
+                 Some(result) => itry!(result),
+             };
+             if !(self.predicate)(&dent) {
+-                if dent.is_dir() {
+-                    self.it.skip_current_dir();
++                if dent.is_dir() && !self.contents_first {
++                    (self.skip)(&mut self.it);
+                 }
+                 continue;
+             }
+@@ -1086,13 +1095,16 @@
+     }
+ }
+ 
+-impl<P> iter::FusedIterator for FilterEntry<IntoIter, P> where
+-    P: FnMut(&DirEntry) -> bool
++impl<I, P> iter::FusedIterator for FilterEntry<I, P>
++where
++    I: iter::FusedIterator<Item = Result<DirEntry>>,
++    P: FnMut(&DirEntry) -> bool,
+ {
+ }
+ 
+-impl<P> FilterEntry<IntoIter, P>
++impl<I, P> FilterEntry<I, P>
+ where
++    I: Iterator<Item = Result<DirEntry>>,
+     P: FnMut(&DirEntry) -> bool,
+ {
+     /// Yields only entries which satisfy the given predicate and skips
+@@ -1141,8 +1153,17 @@
+     /// [`skip_current_dir`]: #method.skip_current_dir
+     /// [`min_depth`]: struct.WalkDir.html#method.min_depth
+     /// [`max_depth`]: struct.WalkDir.html#method.max_depth
+-    pub fn filter_entry(self, predicate: P) -> FilterEntry<Self, P> {
+-        FilterEntry { it: self, predicate }
++    pub fn filter_entry<Q>(self, predicate: Q) -> FilterEntry<Self, Q>
++    where
++        Q: FnMut(&DirEntry) -> bool,
++    {
++        let contents_first = self.contents_first;
++        FilterEntry {
++            it: self,
++            predicate,
++            skip: Self::skip_current_dir,
++            contents_first,
++        }
+     }
+ 
+     /// Skips the current directory.
+@@ -1189,6 +1210,6 @@
+     ///
+     /// [`filter_entry`]: #method.filter_entry
+     pub fn skip_current_dir(&mut self) {
+-        self.it.skip_current_dir();
+-    }
+-}
++        (self.skip)(&mut self.it);
++    }
++}

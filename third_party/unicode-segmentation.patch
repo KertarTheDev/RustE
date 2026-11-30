@@ -1,0 +1,69 @@
+--- a/src/grapheme.rs
++++ b/src/grapheme.rs
+@@ -1,3 +1,4 @@
++// Photosorter local correction: clear suspended-query state when changing cursor position.
+ // Copyright 2012-2014 The Rust Project Developers. See the COPYRIGHT
+ // file at the top-level directory of this distribution and at
+ // http://rust-lang.org/COPYRIGHT.
+@@ -369,6 +370,8 @@
+                 GraphemeState::Unknown
+             };
+             // reset state derived from text around cursor
++            self.pre_context_offset = None;
++            self.resuming = false;
+             self.cat_before = None;
+             self.cat_after = None;
+             self.incb_linker_count = None;
+--- a/src/sentence.rs
++++ b/src/sentence.rs
+@@ -1,3 +1,4 @@
++// Photosorter local correction: bound sentence hints by remaining boundary state.
+ // Copyright 2012-2014 The Rust Project Developers. See the COPYRIGHT
+ // file at the top-level directory of this distribution and at
+ // http://rust-lang.org/COPYRIGHT.
+@@ -8,13 +9,11 @@
+ // option. This file may not be copied, modified, or distributed
+ // except according to those terms.
+ 
+-use core::cmp;
+ use core::iter::Filter;
+ 
+ // All of the logic for forward iteration over sentences
+ mod fwd {
+     use crate::tables::sentence::SentenceCat;
+-    use core::cmp;
+ 
+     // Describe a parsed part of source string as described in this table:
+     // https://unicode.org/reports/tr29/#Default_Sentence_Boundaries
+@@ -176,9 +175,15 @@
+ 
+         #[inline]
+         fn size_hint(&self) -> (usize, Option<usize>) {
+-            let slen = self.string.len();
+-            // A sentence could be one character
+-            (cmp::min(slen, 2), Some(slen + 1))
++            let initial = self.state.match1(StatePart::Sot);
++            if self.state.match1(StatePart::Eot) || (initial && self.string.is_empty()) {
++                return (0, Some(0));
++            }
++            let remaining = self.string.len() - self.pos;
++            (
++                if initial { 2 } else { 1 },
++                Some(remaining.saturating_add(1)),
++            )
+         }
+ 
+         #[inline]
+@@ -377,7 +382,11 @@
+     #[inline]
+     fn size_hint(&self) -> (usize, Option<usize>) {
+         let (lower, upper) = self.iter.size_hint();
+-        (cmp::max(0, lower - 1), upper.map(|u| cmp::max(0, u - 1)))
++        let skipped_start = usize::from(self.sentence_start.is_none());
++        (
++            lower.saturating_sub(skipped_start),
++            upper.map(|value| value.saturating_sub(skipped_start)),
++        )
+     }
+ 
+     #[inline]

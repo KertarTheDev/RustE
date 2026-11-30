@@ -1,0 +1,33 @@
+--- a/src/dumps.rs
++++ b/src/dumps.rs
+@@ -0,0 +1 @@
++// Photosorter local correction: finish and check dump I/O before reporting success.
+@@ -43,0 +45,2 @@
++/// Success includes completing the compressed stream and flushing the output.
++/// Buffered writes, the stream footer and final output flush can return errors.
+@@ -71 +74,4 @@
+-/// A helper function for decoding and decompressing data from a reader
++/// A helper function for decoding and decompressing data from a reader.
++///
++/// The compressed stream is read through its end, including its checksum,
++/// before returning the value. Any remaining decoded payload is discarded.
+@@ -95,0 +102 @@
++/// The file buffer is flushed before success is returned.
+@@ -127 +134,5 @@
+-        serialize_into(&mut encoder, to_dump)
++        serialize_into(&mut encoder, to_dump)?;
++        let encoder = encoder.into_inner().map_err(|error| error.into_error())?;
++        let mut output = encoder.finish()?;
++        output.flush()?;
++        Ok(())
+@@ -129 +140,4 @@
+-        serialize_into(output, to_dump)
++        let mut output = output;
++        serialize_into(&mut output, to_dump)?;
++        output.flush()?;
++        Ok(())
+@@ -141 +155,3 @@
+-        deserialize_from(&mut decoder)
++        let value = deserialize_from(&mut decoder)?;
++        std::io::copy(&mut decoder, &mut std::io::sink())?;
++        Ok(value)

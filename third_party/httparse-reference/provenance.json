@@ -1,0 +1,29 @@
+{
+  "scope": "Authenticated unmodified parser/iterator, manifest, build script and licenses; local patch changes only parser slice boundaries and missing chunk digits.",
+  "package": {
+    "name": "httparse",
+    "version": "1.10.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "checksum": "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87"
+  },
+  "sources": {
+    "src/lib.rs": {
+      "sha256": "a8307ce632f27b095cb84de27cfd8fc237977075d3eed41041f463c6afd9b757"
+    },
+    "src/iter.rs": {
+      "sha256": "630132d2d6fafa80c126b7b20b097c5ac7215575f7b61c8f8d7101b58ca57d0a"
+    },
+    "Cargo.toml": {
+      "sha256": "067da5f6334526ce5f080909e5c271dd0968ab4198a65eea51d93b242febb48a"
+    },
+    "build.rs": {
+      "sha256": "eba8e341d746a6cf54249c62afe9eb237e7c21fcf9937223e894549e3a34d489"
+    },
+    "LICENSE-APACHE": {
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "LICENSE-MIT": {
+      "sha256": "391a5396cec6230bfabd4ef4eb2350eb895bc5efce377a2218f5702ed020d3e3"
+    }
+  }
+}

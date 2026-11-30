@@ -1,0 +1,612 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -11,7 +11,7 @@
+ 
+ [package]
+ edition = "2021"
+-rust-version = "1.71"
++rust-version = "1.77"
+ name = "rustls-webpki"
+ version = "0.103.16"
+ build = false
+--- a/src/cert.rs
++++ b/src/cert.rs
+@@ -16,14 +16,14 @@
+ use pki_types::SubjectPublicKeyInfoDer;
+ use pki_types::{CertificateDer, DnsName};
+ 
+-use crate::der::{self, CONSTRUCTED, CONTEXT_SPECIFIC, DerIterator, FromDer, Tag};
++use crate::der::{self, DerIterator, FromDer, Tag, CONSTRUCTED, CONTEXT_SPECIFIC};
+ use crate::error::{DerTypeId, Error};
+ use crate::public_values_eq;
+ use crate::signed_data::SignedData;
+ use crate::subject_name::{GeneralName, NameIterator, WildcardDnsNameRef};
+ use crate::x509::{
+-    DistributionPointName, Extension, UnknownExtensionPolicy, remember_extension,
+-    set_extension_once,
++    remember_extension, set_extension_once, DistributionPointName, Extension,
++    UnknownExtensionPolicy,
+ };
+ 
+ /// A parsed X509 certificate.
+@@ -36,10 +36,7 @@
+     pub(crate) spki: untrusted::Input<'a>,
+ 
+     pub(crate) basic_constraints: Option<untrusted::Input<'a>>,
+-    // key usage (KU) extension (if any). When validating certificate revocation lists (CRLs) this
+-    // field will be consulted to determine if the cert is allowed to sign CRLs. For cert validation
+-    // this field is ignored (for more detail see in `verify_cert.rs` and
+-    // `check_issuer_independent_properties`).
++    // Validated Key Usage BIT STRING, retaining its tag for the CRL checker.
+     pub(crate) key_usage: Option<untrusted::Input<'a>>,
+     pub(crate) eku: Option<untrusted::Input<'a>>,
+     pub(crate) name_constraints: Option<untrusted::Input<'a>>,
+@@ -50,6 +47,13 @@
+ }
+ 
+ impl<'a> Cert<'a> {
++    pub(crate) fn permits_key_usage(&self, bit: usize) -> Result<bool, Error> {
++        match self.key_usage {
++            Some(value) => Ok(parse_key_usage(value)?.bit_set(bit)),
++            None => Ok(true),
++        }
++    }
++
+     pub(crate) fn for_trust_anchor(cert_der: untrusted::Input<'a>) -> Result<Self, Error> {
+         Self::from_input(cert_der, UnknownExtensionPolicy::IgnoreCritical)
+     }
+@@ -322,13 +326,28 @@
+ 
+         set_extension_once(out, || {
+             extension.value.read_all(Error::BadDer, |value| match id {
+-                // Unlike the other extensions we remember KU is a BitString and not a Sequence. We
+-                // read the raw bytes here and parse at the time of use.
+-                15 => Ok(value.read_bytes_to_end()),
++                // Validate the whole BIT STRING even when no operation uses its flags.
++                15 => {
++                    let encoded = value.read_bytes_to_end();
++                    parse_key_usage(encoded)?;
++                    Ok(encoded)
++                }
+                 // All other remembered certificate extensions are wrapped in a Sequence.
+                 _ => der::expect_tag(value, Tag::Sequence),
+             })
+         })
++    })
++}
++
++fn parse_key_usage(value: untrusted::Input<'_>) -> Result<der::BitStringFlags<'_>, Error> {
++    value.read_all(Error::BadDer, |input| {
++        let bits = der::expect_tag(input, Tag::BitString)?;
++        let flags = der::bit_string_flags(bits)?;
++        // RFC 5280 4.2.1.3 requires at least one bit when the extension is present.
++        if !bits.as_slice_less_safe()[1..].iter().any(|byte| *byte != 0) {
++            return Err(Error::ExtensionValueInvalid);
++        }
++        Ok(flags)
+     })
+ }
+ 
+--- a/src/end_entity.rs
++++ b/src/end_entity.rs
+@@ -141,6 +141,7 @@
+     /// `signature_alg` is the algorithm to use to
+     /// verify the signature; the certificate's public key is verified to be
+     /// compatible with this algorithm.
++    /// If Key Usage is present, it must permit digital signatures.
+     ///
+     /// For TLS 1.2, `signature` corresponds to TLS's
+     /// `DigitallySigned.signature` and `signature_alg` corresponds to TLS's
+@@ -161,6 +162,9 @@
+         msg: &[u8],
+         signature: &[u8],
+     ) -> Result<(), Error> {
++        if !self.inner.permits_key_usage(0)? {
++            return Err(Error::CertNotValidForSignature);
++        }
+         signed_data::verify_signature(
+             signature_alg,
+             self.inner.spki,
+--- a/src/error.rs
++++ b/src/error.rs
+@@ -53,6 +53,12 @@
+     /// The certificate is not valid for the name it is being validated for.
+     CertNotValidForName(InvalidNameContext),
+ 
++    /// The certificate's Key Usage does not permit digital signatures.
++    CertNotValidForSignature,
++
++    /// An intermediate certificate lacks Key Usage or its keyCertSign bit.
++    IssuerNotCertSigner,
++
+     /// The certificate is not valid yet; i.e. the time it is being validated
+     /// for is earlier than the certificate's notBefore time.
+     CertNotValidYet {
+@@ -283,7 +289,11 @@
+     // the most specific error.
+     pub(crate) fn most_specific(self, new: Self) -> Self {
+         // Assign an error a numeric value ranking it by specificity.
+-        if self.rank() >= new.rank() { self } else { new }
++        if self.rank() >= new.rank() {
++            self
++        } else {
++            new
++        }
+     }
+ 
+     // Return a numeric indication of how specific the error is, where an error with a higher rank
+@@ -307,7 +317,9 @@
+             Self::NameConstraintViolation => 230,
+             Self::PathLenConstraintViolated => 220,
+             Self::CaUsedAsEndEntity | Self::EndEntityUsedAsCa => 210,
+-            Self::IssuerNotCrlSigner => 200,
++            Self::IssuerNotCrlSigner
++            | Self::IssuerNotCertSigner
++            | Self::CertNotValidForSignature => 200,
+ 
+             // Errors related to supported features used in an invalid way.
+             Self::InvalidCertValidity => 190,
+--- a/src/subject_name/dns_name.rs
++++ b/src/subject_name/dns_name.rs
+@@ -27,31 +27,25 @@
+ 
+ pub(crate) fn verify_dns_names(reference: &DnsName<'_>, cert: &Cert<'_>) -> Result<(), Error> {
+     let dns_name = untrusted::Input::from(reference.as_ref().as_bytes());
+-    let result = NameIterator::new(cert.subject_alt_name).find_map(|result| {
+-        let name = match result {
+-            Ok(name) => name,
+-            Err(err) => return Some(Err(err)),
++    let mut matched = false;
++    for name in NameIterator::new(cert.subject_alt_name) {
++        let presented_id = match name? {
++            GeneralName::DnsName(presented) => presented,
++            _ => continue,
+         };
+ 
+-        let presented_id = match name {
+-            GeneralName::DnsName(presented) => presented,
+-            _ => return None,
+-        };
+-
+         match presented_id_matches_reference_id(presented_id, IdRole::Reference, dns_name) {
+-            Ok(true) => Some(Ok(())),
+-            Ok(false) | Err(Error::MalformedDnsIdentifier) => None,
+-            Err(e) => Some(Err(e)),
+-        }
+-    });
+-
+-    match result {
+-        Some(result) => return result,
+-        #[cfg(feature = "alloc")]
+-        None => {}
+-        #[cfg(not(feature = "alloc"))]
+-        None => Err(Error::CertNotValidForName(InvalidNameContext {})),
+-    }
++            Ok(value) => matched |= value,
++            Err(Error::MalformedDnsIdentifier) => (),
++            Err(e) => return Err(e),
++        }
++    }
++    // A matching identifier does not authorize an unread malformed SAN suffix.
++    if matched {
++        return Ok(());
++    }
++    #[cfg(not(feature = "alloc"))]
++    return Err(Error::CertNotValidForName(InvalidNameContext {}));
+ 
+     // Try to yield a more useful error. To avoid allocating on the happy path,
+     // we reconstruct the same `NameIterator` and replay it.
+--- a/src/subject_name/ip_address.rs
++++ b/src/subject_name/ip_address.rs
+@@ -29,30 +29,19 @@
+         IpAddr::V6(ip) => untrusted::Input::from(ip.as_ref()),
+     };
+ 
+-    let result = NameIterator::new(cert.subject_alt_name).find_map(|result| {
+-        let name = match result {
+-            Ok(name) => name,
+-            Err(err) => return Some(Err(err)),
++    let mut matched = false;
++    for name in NameIterator::new(cert.subject_alt_name) {
++        let presented_id = match name? {
++            GeneralName::IpAddress(presented) => presented,
++            _ => continue,
+         };
+-
+-        let presented_id = match name {
+-            GeneralName::IpAddress(presented) => presented,
+-            _ => return None,
+-        };
+-
+-        match presented_id_matches_reference_id(presented_id, ip_address) {
+-            true => Some(Ok(())),
+-            false => None,
+-        }
+-    });
+-
+-    match result {
+-        Some(result) => return result,
+-        #[cfg(feature = "alloc")]
+-        None => {}
+-        #[cfg(not(feature = "alloc"))]
+-        None => Err(Error::CertNotValidForName(InvalidNameContext {})),
+-    }
++        matched |= presented_id_matches_reference_id(presented_id, ip_address);
++    }
++    if matched {
++        return Ok(());
++    }
++    #[cfg(not(feature = "alloc"))]
++    return Err(Error::CertNotValidForName(InvalidNameContext {}));
+ 
+     #[cfg(feature = "alloc")]
+     {
+@@ -111,44 +100,29 @@
+     name: untrusted::Input<'_>,
+     constraint: untrusted::Input<'_>,
+ ) -> Result<bool, Error> {
+-    match (name.len(), constraint.len()) {
+-        (4, 8) => (),
+-        (16, 32) => (),
+-
+-        // an IPv4 address never matches an IPv6 constraint, and vice versa.
+-        (4, 32) | (16, 8) => {
+-            return Ok(false);
+-        }
+-
+-        // invalid constraint length
+-        (4, _) | (16, _) => {
+-            return Err(Error::InvalidNetworkMaskConstraint);
+-        }
+-
+-        // invalid name length, or anything else
+-        _ => {
+-            return Err(Error::BadDer);
+-        }
+-    };
+-
+-    let (constraint_address, constraint_mask) = constraint.read_all(Error::BadDer, |value| {
+-        let address = value.read_bytes(constraint.len() / 2).unwrap();
+-        let mask = value.read_bytes(constraint.len() / 2).unwrap();
+-        Ok((address, mask))
+-    })?;
+-
+-    let mut name = untrusted::Reader::new(name);
+-    let mut constraint_address = untrusted::Reader::new(constraint_address);
+-    let mut constraint_mask = untrusted::Reader::new(constraint_mask);
++    if !matches!(name.len(), 4 | 16) {
++        return Err(Error::BadDer);
++    }
++    let (address, mask) = parse_constraint(constraint)?;
++    // Validate the whole mask before either an address or address-family mismatch.
++    Ok(name.len() == address.len()
++        && name
++            .as_slice_less_safe()
++            .iter()
++            .zip(address)
++            .zip(mask)
++            .all(|((&name, &address), &mask)| (name ^ address) & mask == 0))
++}
++
++pub(super) fn parse_constraint(constraint: untrusted::Input<'_>) -> Result<(&[u8], &[u8]), Error> {
++    if !matches!(constraint.len(), 8 | 32) {
++        return Err(Error::InvalidNetworkMaskConstraint);
++    }
++    let (address, mask) = constraint
++        .as_slice_less_safe()
++        .split_at(constraint.len() / 2);
+     let mut seen_zero_bit = false;
+-
+-    loop {
+-        // Iterate through the name, constraint address, and constraint mask
+-        // a byte at a time.
+-        let name_byte = name.read_byte().unwrap();
+-        let constraint_address_byte = constraint_address.read_byte().unwrap();
+-        let constraint_mask_byte = constraint_mask.read_byte().unwrap();
+-
++    for &constraint_mask_byte in mask {
+         // A valid mask consists of a sequence of 1 bits, followed by a
+         // sequence of 0 bits.  Either sequence could be empty.
+ 
+@@ -171,16 +145,8 @@
+         if constraint_mask_byte != 0xff {
+             seen_zero_bit = true;
+         }
+-
+-        if ((name_byte ^ constraint_address_byte) & constraint_mask_byte) != 0 {
+-            return Ok(false);
+-        }
+-        if name.at_end() {
+-            break;
+-        }
+-    }
+-
+-    Ok(true)
++    }
++    Ok((address, mask))
+ }
+ 
+ #[cfg(test)]
+--- a/src/subject_name/mod.rs
++++ b/src/subject_name/mod.rs
+@@ -23,7 +23,7 @@
+ 
+ mod dns_name;
+ use dns_name::IdRole;
+-pub(crate) use dns_name::{WildcardDnsNameRef, verify_dns_names};
++pub(crate) use dns_name::{verify_dns_names, WildcardDnsNameRef};
+ 
+ mod ip_address;
+ pub(crate) use ip_address::verify_ip_address_names;
+@@ -98,7 +98,12 @@
+     ];
+ 
+     fn general_subtree<'b>(input: &mut untrusted::Reader<'b>) -> Result<GeneralName<'b>, Error> {
+-        der::read_all(der::expect_tag(input, der::Tag::Sequence)?)
++        let base = der::read_all(der::expect_tag(input, der::Tag::Sequence)?)?;
++        // An irrelevant name type must not hide a malformed IP mask either.
++        if let GeneralName::IpAddress(constraint) = base {
++            ip_address::parse_constraint(constraint)?;
++        }
++        Ok(base)
+     }
+ 
+     for (subtrees, constraints) in subtrees {
+@@ -257,6 +262,7 @@
+         }
+ 
+         let err = match GeneralName::from_der(subject_alt_name) {
++            Ok(GeneralName::IpAddress(value)) if !matches!(value.len(), 4 | 16) => Error::BadDer,
+             Ok(name) => return Some(Ok(name)),
+             Err(err) => err,
+         };
+@@ -287,8 +293,8 @@
+ 
+ impl<'a> FromDer<'a> for GeneralName<'a> {
+     fn from_der(reader: &mut untrusted::Reader<'a>) -> Result<Self, Error> {
++        use der::{CONSTRUCTED, CONTEXT_SPECIFIC};
+         use GeneralName::*;
+-        use der::{CONSTRUCTED, CONTEXT_SPECIFIC};
+ 
+         #[allow(clippy::identity_op)]
+         const OTHER_NAME_TAG: u8 = CONTEXT_SPECIFIC | CONSTRUCTED | 0;
+@@ -362,31 +368,9 @@
+                 Ok(())
+             }
+             16 => {
+-                let (mut first, mut skipping) = (true, false);
+-                for group in self.0.chunks_exact(2) {
+-                    match (first, group == [0, 0], skipping) {
+-                        (true, _, _) => first = false,
+-                        (false, false, false) => f.write_str(":")?,
+-                        (false, true, _) => {
+-                            skipping = true;
+-                            continue;
+-                        }
+-                        (false, false, true) => {
+-                            skipping = false;
+-                            f.write_str("::")?;
+-                        }
+-                    }
+-
+-                    if group[0] != 0 {
+-                        write!(f, "{:x}", group[0])?;
+-                    }
+-
+-                    match group[0] {
+-                        0 => write!(f, "{:x}", group[1])?,
+-                        _ => write!(f, "{:02x}", group[1])?,
+-                    }
+-                }
+-                Ok(())
++                let mut octets = [0; 16];
++                octets.copy_from_slice(self.0);
++                write!(f, "{}", core::net::Ipv6Addr::from(octets))
+             }
+             _ => {
+                 f.write_str("[invalid: ")?;
+--- a/src/verify_cert.rs
++++ b/src/verify_cert.rs
+@@ -369,17 +369,18 @@
+     // TODO: Check SPKI like mozilla::pkix.
+     // TODO: check for active distrust like mozilla::pkix.
+ 
+-    // For cert validation, we ignore the KeyUsage extension. For CA
+-    // certificates, BasicConstraints.cA makes KeyUsage redundant. Firefox
+-    // and other common browsers do not check KeyUsage for end-entities,
+-    // though it would be kind of nice to ensure that a KeyUsage without
+-    // the keyEncipherment bit could not be used for RSA key exchange.
+-
+     cert.validity
+         .read_all(Error::BadDer, |value| check_validity(value, time))?;
+     untrusted::read_all_optional(cert.basic_constraints, Error::BadDer, |value| {
+         check_basic_constraints(value, role, sub_ca_count)
+     })?;
++    // Local strict CA policy: require the extension and keyCertSign, as in the
++    // original Python HTTPS context. Pretrusted anchors are checked separately.
++    // End-entity digitalSignature is enforced at verify_signature, not here:
++    // a generic EKU chain check must still support encryption-only certificates.
++    if role == Role::Issuer && (cert.key_usage.is_none() || !cert.permits_key_usage(5)?) {
++        return Err(Error::IssuerNotCertSigner);
++    }
+     untrusted::read_all_optional(cert.eku, Error::BadDer, |input| check_eku(input, eku))?;
+ 
+     Ok(())
+@@ -391,7 +392,19 @@
+ ) -> Result<(), Error> {
+     match input {
+         Some(input) if input.at_end() => Err(Error::EmptyEkuExtension),
+-        Some(input) => eku.validate(KeyPurposeIdIter { input }),
++        Some(input) => {
++            // A custom validator may return at the first matching purpose. Validate
++            // the complete structure first, so an unread malformed suffix cannot pass.
++            let encoded = input.read_bytes_to_end();
++            for id in (KeyPurposeIdIter {
++                input: &mut untrusted::Reader::new(encoded),
++            }) {
++                id?;
++            }
++            eku.validate(KeyPurposeIdIter {
++                input: &mut untrusted::Reader::new(encoded),
++            })
++        }
+         None => eku.validate(KeyPurposeIdIter {
+             input: &mut untrusted::Reader::new(untrusted::Input::from(&[])),
+         }),
+@@ -498,6 +511,9 @@
+             }
+ 
+             write!(f, "KeyPurposeId(")?;
++            if part.is_empty() {
++                write!(f, "invalid-or-unrepresentable")?;
++            }
+             for (j, part) in part.iter().enumerate() {
+                 if j > 0 {
+                     write!(f, ".")?;
+@@ -553,6 +569,7 @@
+     }
+ 
+     /// Yield the OID values of the required extended key usage.
++    /// Yields no components for malformed OIDs or components exceeding `usize`.
+     pub fn oid_values(&self) -> impl Iterator<Item = usize> + '_ {
+         OidDecoder::new(
+             match &self.inner {
+@@ -651,7 +668,24 @@
+             return None;
+         }
+ 
+-        Some(der::expect_tag(self.input, der::Tag::OID).map(|oid_value| KeyPurposeId { oid_value }))
++        Some(
++            der::expect_tag(self.input, der::Tag::OID).and_then(|oid_value| {
++                // DER base-128 subidentifiers must be nonempty, minimally encoded and
++                // terminated. Their size is not limited to the diagnostic usize type.
++                let bytes = oid_value.as_slice_less_safe();
++                let mut start = true;
++                for &byte in bytes {
++                    if start && byte == 0x80 {
++                        return Err(Error::BadDer);
++                    }
++                    start = byte & 0x80 == 0;
++                }
++                if bytes.is_empty() || !start {
++                    return Err(Error::BadDer);
++                }
++                Ok(KeyPurposeId { oid_value })
++            }),
++        )
+     }
+ }
+ 
+@@ -678,6 +712,8 @@
+     }
+ 
+     /// Yield the OID value as a sequence of `usize` components.
++    /// Returns an empty vector for malformed OIDs or components exceeding `usize`.
++    /// This diagnostic conversion does not participate in encoded OID equality.
+     #[cfg(feature = "alloc")]
+     pub fn to_decoded_oid(&self) -> Vec<usize> {
+         OidDecoder::new(self.oid_value.as_slice_less_safe()).collect()
+@@ -688,6 +724,9 @@
+     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+         write!(f, "KeyPurposeId(")?;
+         let decoder = OidDecoder::new(self.oid_value.as_slice_less_safe());
++        if decoder.encoded.is_empty() {
++            return write!(f, "invalid-or-unrepresentable)");
++        }
+         for (i, part) in decoder.enumerate() {
+             if i > 0 {
+                 write!(f, ".")?;
+@@ -723,6 +762,21 @@
+ 
+ impl<'a> OidDecoder<'a> {
+     fn new(encoded: &'a [u8]) -> Self {
++        // Preflight every component so diagnostics never return a valid-looking
++        // prefix after malformed input or integer overflow.
++        let mut rest = encoded;
++        while !rest.is_empty() {
++            match decode_oid_component(rest) {
++                Some((_, tail)) => rest = tail,
++                None => {
++                    return Self {
++                        encoded: &[],
++                        left: None,
++                        first: true,
++                    }
++                }
++            }
++        }
+         Self {
+             encoded,
+             left: None,
+@@ -739,32 +793,36 @@
+             return Some(next);
+         }
+ 
+-        let mut cur = 0;
+-        for (i, &byte) in self.encoded.iter().enumerate() {
+-            cur = (cur << 8) + usize::from(byte & 0x7f);
+-            if byte & 0x80 > 0 {
+-                continue;
+-            }
+-
+-            if !self.first {
+-                self.encoded = &self.encoded[i + 1..];
+-                return Some(cur);
+-            }
+-
+-            let (cur, next) = match cur {
+-                ..=39 => (0, cur),
+-                40..=79 => (1, cur - 40),
+-                _ => (2, cur - 80),
+-            };
+-
+-            self.encoded = &self.encoded[i + 1..];
+-            self.first = false;
+-            self.left = Some(next);
++        let (cur, rest) = decode_oid_component(self.encoded)?;
++        self.encoded = rest;
++        if !self.first {
+             return Some(cur);
+         }
+-
+-        None
+-    }
++        let (first, second) = match cur {
++            ..=39 => (0, cur),
++            40..=79 => (1, cur - 40),
++            _ => (2, cur - 80),
++        };
++        self.first = false;
++        self.left = Some(second);
++        Some(first)
++    }
++}
++
++fn decode_oid_component(encoded: &[u8]) -> Option<(usize, &[u8])> {
++    if encoded.first() == Some(&0x80) {
++        return None;
++    }
++    let mut value = 0_usize;
++    for (i, &byte) in encoded.iter().enumerate() {
++        value = value
++            .checked_mul(128)?
++            .checked_add(usize::from(byte & 0x7f))?;
++        if byte & 0x80 == 0 {
++            return Some((value, &encoded[i + 1..]));
++        }
++    }
++    None
+ }
+ 
+ fn loop_while_non_fatal_error<'a, V: IntoIterator + 'a>(
+@@ -940,8 +998,8 @@
+ 
+     #[test]
+     fn roundtrip() {
+-        // 2.999.3 -> 1079.3 -> [0x84, 0x37, 0x3]
+-        const ENCODED: &[u8] = &[0x84, 0x37, 0x3];
++        // 2.999.3 -> 1079.3 -> [0x88, 0x37, 0x3]
++        const ENCODED: &[u8] = &[0x88, 0x37, 0x3];
+         let decoded = OidDecoder::new(ENCODED);
+         assert_eq!(decoded.collect::<Vec<_>>(), [2, 999, 3]);
+     }

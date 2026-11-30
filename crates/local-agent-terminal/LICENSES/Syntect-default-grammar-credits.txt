@@ -1,0 +1,48 @@
+Source comments from the Sublime Packages inputs to the Syntect default syntax packs
+
+https://github.com/sublimehq/Packages/tree/fa6b8629c95041bf262d4c1dab95c456a0530122
+
+C#/C#.sublime-syntax (lines 4–6)
+# Copyright (c) 2016 Sublime Text HQ Pty, @gwenzek,
+#     Matthew Winter @wintermi, Adam Lickel @lickel
+# MIT license: https://opensource.org/licenses/mit-license.php
+
+CSS/CSS.sublime-syntax (lines 3–3)
+# Derived from https://github.com/i-akhmadullin/Sublime-CSS3
+
+CSS/CSS.sublime-syntax (lines 644–644)
+        # Popularity data taken from https://www.chromestatus.com/metrics/css/popularity
+
+JavaScript/JavaScript.sublime-syntax (lines 3–3)
+# Derived from JavaScript Next: https://github.com/Benvie/JavaScriptNext.tmLanguage
+
+Makefile/Makefile.sublime-syntax (lines 5–10)
+# Converted from Makefile Improved by Kay-Uwe (Kiwi) Lorenz
+# Includes a few improvement like special-target, a bit more shell command,
+# better variable recognition, fix ifeq/ifneq missing highlight ...
+# Rewritten by Raoul Wols on May 2017.
+#
+# All number references refer to the "Make manual" (see link above).
+
+YAML/YAML.sublime-syntax (lines 2–22)
+# The MIT License (MIT)
+#
+# Copyright (c) 2015 FichteFoll <fichtefoll2@googlemail.com>
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to
+# deal in the Software without restriction, including without limitation the
+# rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+# sell copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in
+# all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+# FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+# IN THE SOFTWARE.

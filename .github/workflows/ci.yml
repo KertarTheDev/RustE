@@ -1,0 +1,52 @@
+name: RustE
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      matrix:
+        rust: ["1.89.0", "1.99.1"]
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Stage toolchain and locked sources
+        run: |
+          rustup toolchain install "${{ matrix.rust }}" --profile minimal --component clippy,rustfmt
+          rustup override set "${{ matrix.rust }}"
+          cargo --config net.offline=false vendor --locked --versioned-dirs --sync examples/consumer/Cargo.toml vendor
+      - name: Lint and generate Rustdoc
+        if: matrix.rust == '1.99.1'
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --locked --offline --workspace --all-targets --all-features -- -D warnings
+          cargo doc --locked --offline --workspace --all-features --no-deps
+      - name: Test the SDK and CLI
+        run: |
+          cargo test --locked --offline --workspace --all-features
+          cargo test --locked --offline -p local-agent-core --no-default-features
+          cargo build --locked --offline --bin ruste
+          python3 -B scripts/check_cli.py target/debug/ruste \
+            Cli.test_approval_and_reuse Cli.test_create_and_undo Cli.test_reviewer_cannot_approve_invalid_authority
+      - name: Exercise the SDK consumer workspace
+        run: |
+          cargo run --locked --offline -p local-agent-core --example echo -- hello
+          export CARGO_TARGET_DIR="$PWD/target"
+          trial="$(mktemp -d)"
+          trap 'rm -rf -- "$trial"' EXIT
+          cd examples/consumer
+          cargo build --locked --offline
+          "$CARGO_TARGET_DIR/debug/harness-consumer" create "$trial/session.jsonl"
+          "$CARGO_TARGET_DIR/debug/harness-consumer" inspect "$trial/session.jsonl"

@@ -1,0 +1,28 @@
+[package]
+name = "harness-consumer"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+resolver = "3"
+
+[dependencies]
+local-agent-core = { path = "../../crates/local-agent-core", features = ["file-journal"] }
+local-agent-openai = { path = "../../crates/local-agent-openai" }
+local-agent-terminal = { path = "../../crates/local-agent-terminal" }
+serde_json = "=1.0.154"
+
+[patch.crates-io]
+ureq = { path = "../../third_party/ureq" }
+subtle = { path = "../../third_party/subtle" }
+rustls-webpki = { path = "../../third_party/rustls-webpki" }
+httparse = { path = "../../third_party/httparse" }
+ureq-proto = { path = "../../third_party/ureq-proto" }
+pulldown-cmark = { path = "../../third_party/pulldown-cmark" }
+bit-vec = { path = "../../third_party/bit-vec" }
+walkdir = { path = "../../third_party/walkdir" }
+unicode-segmentation = { path = "../../third_party/unicode-segmentation" }
+unicode-width = { path = "../../third_party/unicode-width" }
+flate2 = { path = "../../third_party/flate2" }
+syntect = { path = "../../third_party/syntect" }

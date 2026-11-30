@@ -1,0 +1,29 @@
+{
+  "scope": "Authenticated Flate2 1.1.10 source/manifests and MIT/Apache notices for the reproduced empty-read and stream-completion corrections; full runtime/public-API acceptance remains separately scoped.",
+  "package": {
+    "name": "flate2",
+    "version": "1.1.10",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "checksum": "6e634e2e0ebac1ee034020da1ca582e17ffe4e0f5e985823721e168928136dcb"
+  },
+  "sources": {
+    "Cargo.toml": {
+      "sha256": "1365f28dd7ad9f83ebcc9afd545d7cdcedb284bf6e059081b0e1d1847ce6a94e"
+    },
+    "Cargo.toml.orig": {
+      "sha256": "28e76c5ea3605745d9256c6eb8ff987fe61e4dd52892f3c2b7d7a7e6b33609a8"
+    },
+    "src/gz/bufread.rs": {
+      "sha256": "e9d05085fe3bffd6c138c00f7ae6a728468d2575227819325adc31a2f9ce6aab"
+    },
+    "src/zio.rs": {
+      "sha256": "7534bdd7cc2fcfc1ba976c9ad5f1780df3ece2c66aeaee201b1112ea7240c182"
+    },
+    "LICENSE-MIT": {
+      "sha256": "025436edff4cfcdde17a5811fdea78892d8482efd1abdec5a17872d07a4f2112"
+    },
+    "LICENSE-APACHE": {
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    }
+  }
+}

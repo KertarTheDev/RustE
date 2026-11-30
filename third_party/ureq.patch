@@ -1,0 +1,101 @@
+--- a/src/tls/rustls.rs
++++ b/src/tls/rustls.rs
+@@ -17,6 +17,8 @@
+ use crate::util::AuthorityExt;
+ 
+ use super::TlsConfig;
++
++mod clock;
+ 
+ /// Wrapper for TLS using rustls.
+ ///
+@@ -159,7 +161,7 @@
+         );
+     }
+ 
+-    let builder = ClientConfig::builder_with_provider(provider.clone())
++    let builder = ClientConfig::builder_with_details(provider.clone(), Arc::new(clock::SystemTimeProvider))
+         .with_protocol_versions(ALL_VERSIONS)
+         .expect("all TLS versions");
+ 
+--- /dev/null
++++ b/src/tls/rustls/clock.rs
+@@ -0,0 +1,19 @@
++//! A wall clock that reports unrepresentable TLS times without panicking.
++use rustls::pki_types::UnixTime;
++use rustls::time_provider::TimeProvider;
++use std::time::SystemTime;
++
++#[derive(Debug)]
++pub(super) struct SystemTimeProvider;
++
++impl TimeProvider for SystemTimeProvider {
++    fn current_time(&self) -> Option<UnixTime> {
++        from_system_time(SystemTime::now())
++    }
++}
++
++pub(super) fn from_system_time(now: SystemTime) -> Option<UnixTime> {
++    now.duration_since(SystemTime::UNIX_EPOCH)
++        .ok()
++        .map(UnixTime::since_unix_epoch)
++}
+--- a/src/body/lossy.rs
++++ b/src/body/lossy.rs
+@@ -6,6 +6,7 @@
+ 
+ const REPLACEMENT_CHAR: u8 = b'?';
+ const MIN_BUF: usize = 8;
++const MAX_BUF: usize = 64 * 1024;
+ 
+ pub struct LossyUtf8Reader<R> {
+     reader: R,
+@@ -68,12 +69,17 @@
+ 
+ impl<R: io::Read> io::Read for LossyUtf8Reader<R> {
+     fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+-        // Match the input buffer size
+-        if !self.ended {
+-            let total_len = self.input.unconsumed().len() + self.input.free_mut().len();
+-            let wanted_len = buf.len().max(MIN_BUF);
+-            if wanted_len < total_len {
+-                self.input.add_space(total_len - wanted_len);
++        if buf.is_empty() {
++            return Ok(0);
++        }
++
++        // Grow before a refill, preserving any incomplete UTF-8 suffix. Buffered
++        // output needs neither another allocation nor a buffer compaction.
++        if !self.ended && self.input.unconsumed().len() < MIN_BUF {
++            let total_len = self.input.capacity();
++            let wanted_len = buf.len().clamp(MIN_BUF, MAX_BUF);
++            if wanted_len > total_len {
++                self.input.add_space(wanted_len - total_len);
+             }
+         }
+ 
+--- a/src/util.rs
++++ b/src/util.rs
+@@ -8,9 +8,9 @@
+ use http::uri::{Authority, Scheme};
+ use http::{HeaderMap, HeaderName, HeaderValue, Method, Response, Uri, Version};
+ 
+-use crate::Error;
+ use crate::http;
+ use crate::proxy::ProxyProtocol;
++use crate::Error;
+ 
+ pub(crate) mod private {
+     pub trait Private {}
+@@ -99,6 +99,11 @@
+ }
+ 
+ impl ConsumeBuf {
++    /// Number of initialized buffer slots, including filled and consumed bytes.
++    pub fn capacity(&self) -> usize {
++        self.buf.len()
++    }
++
+     pub fn new(size: usize) -> Self {
+         ConsumeBuf {
+             buf: vec![0; size],

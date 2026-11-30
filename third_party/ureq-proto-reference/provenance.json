@@ -1,0 +1,32 @@
+{
+  "scope": "Authenticated upstream framing sources and license notices; complete package review is still pending.",
+  "package": {
+    "name": "ureq-proto",
+    "version": "0.6.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "checksum": "841583fc36089d7d59419568ae157f43a5a03a2e5a81ba87c77d1596ef46e922",
+    "dependencies": [
+      "base64 0.23.1",
+      "http",
+      "httparse",
+      "log"
+    ]
+  },
+  "sources": {
+    "src/body.rs": {
+      "sha256": "c7409afac4d8feb59670172b18c14e987275688e3489bc9b31ab62e95a32e91c"
+    },
+    "src/chunk.rs": {
+      "sha256": "6709d32548ea5c17d856b055a15efdd37096560e40a1a3a1774a5e26a23c1431"
+    },
+    "Cargo.toml": {
+      "sha256": "41a515b8d043d37671d2d81fd6eda98a6c07807fe2b9628d2dd7a77b1c5c6470"
+    },
+    "LICENSE-APACHE.txt": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "LICENSE-MIT.txt": {
+      "sha256": "5b460f37be48ac4cf2181596181cc6cae432fc2caae05944873f380730829a4b"
+    }
+  }
+}

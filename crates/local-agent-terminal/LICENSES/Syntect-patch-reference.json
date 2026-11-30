@@ -1,0 +1,23 @@
+{
+  "scope": "Authenticated Syntect 5.3.0 original dump API source/manifests and MIT notice for ordinary buffered-write/compressed-completion corrections. Whole package/API/assets/rights review remains pending.",
+  "package": {
+    "name": "syntect",
+    "version": "5.3.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "checksum": "656b45c05d95a5704399aeef6bd0ddec7b2b3531b7c9e900abbf7c4d2190c925"
+  },
+  "sources": {
+    "Cargo.toml": {
+      "sha256": "5e684bef35f74140214f024f4d781bb9a6abd896f73b8525ff59cf0a74417d73"
+    },
+    "Cargo.toml.orig": {
+      "sha256": "10f1f1886c0fb90b4394f756704bf26a7a897883557544069fa09d782164eefe"
+    },
+    "src/dumps.rs": {
+      "sha256": "237719802be45db966a6e2e5de2f58baa970ac84f83fb375dbdd90592e704e91"
+    },
+    "LICENSE.txt": {
+      "sha256": "c695a20d7feb2463ecc9f0a966c88ed1581e364e1e22796e0ded020b571fa43b"
+    }
+  }
+}

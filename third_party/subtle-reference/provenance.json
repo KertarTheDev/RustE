@@ -1,0 +1,20 @@
+{
+  "scope": "Authenticated unmodified Subtle constructor/selector source, normalized manifest and BSD license for reproducing the local invariant fix. Full packaged Rust review is retained separately in build-review/review.json.",
+  "package": {
+    "name": "subtle",
+    "version": "2.6.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "checksum": "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
+  },
+  "sources": {
+    "src/lib.rs": {
+      "sha256": "ced6ebd3622af527cbbbb09feb57a2894751ff07e7ca8f97f22bad89401e5c8d"
+    },
+    "Cargo.toml": {
+      "sha256": "a3b9aefa358b0cd742de62e880ea080414ead838847a95892acaa58575dfc4cf"
+    },
+    "LICENSE": {
+      "sha256": "d1fc1bc0d155df60b2e7705b6b2ae02a05c96f948e1cec6e2fb86360b09f346b"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -427,9 +427,16 @@
+         assert_eq!(self.len(), other.len());
+         debug_assert_eq!(self.storage.len(), other.storage.len());
+         let mut changed_bits = B::zero();
+-        for (a, b) in self.blocks_mut().zip(other.blocks()) {
++        let last_block = self.storage.len().checked_sub(1);
++        let last_mask = mask_for_bits::<B>(self.nbits);
++        for (index, (a, b)) in self.blocks_mut().zip(other.blocks()).enumerate() {
+             let w = op(*a, b);
+-            changed_bits = changed_bits | (*a ^ w);
++            let mask = if Some(index) == last_block {
++                last_mask
++            } else {
++                !B::zero()
++            };
++            changed_bits = changed_bits | ((*a ^ w) & mask);
+             *a = w;
+         }
+         changed_bits != B::zero()
+@@ -500,14 +507,6 @@
+     fn fix_last_block(&mut self) {
+         if let Some((last_block, used_bits)) = self.last_block_mut_with_mask() {
+             *last_block = *last_block & used_bits;
+-        }
+-    }
+-
+-    /// Operations such as change detection for xnor, nor and nand are easiest
+-    /// to implement when unused bits are all set to 1s.
+-    fn fix_last_block_with_ones(&mut self) {
+-        if let Some((last_block, used_bits)) = self.last_block_mut_with_mask() {
+-            *last_block = *last_block | !used_bits;
+         }
+     }
+ 
+@@ -949,7 +948,6 @@
+     pub fn nand(&mut self, other: &Self) -> bool {
+         self.ensure_invariant();
+         debug_assert!(other.is_last_block_fixed());
+-        self.fix_last_block_with_ones();
+         let result = self.process(other, |w1, w2| !(w1 & w2));
+         self.fix_last_block();
+         result
+@@ -983,7 +981,6 @@
+     pub fn nor(&mut self, other: &Self) -> bool {
+         self.ensure_invariant();
+         debug_assert!(other.is_last_block_fixed());
+-        self.fix_last_block_with_ones();
+         let result = self.process(other, |w1, w2| !(w1 | w2));
+         self.fix_last_block();
+         result
+@@ -1017,7 +1014,6 @@
+     pub fn xnor(&mut self, other: &Self) -> bool {
+         self.ensure_invariant();
+         debug_assert!(other.is_last_block_fixed());
+-        self.fix_last_block_with_ones();
+         let result = self.process(other, |w1, w2| !(w1 ^ w2));
+         self.fix_last_block();
+         result
+@@ -1252,6 +1248,7 @@
+             self.fix_last_block();
+         }
+ 
++        other.storage.truncate(blocks_for_bits::<B>(other.nbits));
+         other
+     }
+ 
+@@ -1938,6 +1935,10 @@
+     #[inline]
+     fn next(&mut self) -> Option<bool> {
+         self.range.next().map(|i| self.bit_vec.get(i).unwrap())
++    }
++
++    fn size_hint(&self) -> (usize, Option<usize>) {
++        self.range.size_hint()
+     }
+ }
+ 

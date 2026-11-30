@@ -1,0 +1,180 @@
+{
+ "reference": "RFC 9110 sections 5.6.7 and 10.2.3; Python standard-library Gregorian calendar",
+ "cases": [
+  {
+   "header": "Mon, 01 Jan 1900 12:00:00 GMT",
+   "now_ms": -2208945600500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Monday, 01-Jan-00 12:00:00 GMT",
+   "now_ms": -2208945600500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Mon Jan  1 12:00:00 1900",
+   "now_ms": -2208945600500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Wed, 28 Feb 1900 23:59:59 GMT",
+   "now_ms": -2203891201500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Wednesday, 28-Feb-00 23:59:59 GMT",
+   "now_ms": -2203891201500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Wed Feb 28 23:59:59 1900",
+   "now_ms": -2203891201500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Wed, 31 Dec 1969 23:59:59 GMT",
+   "now_ms": -1500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Wednesday, 31-Dec-69 23:59:59 GMT",
+   "now_ms": -1500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Wed Dec 31 23:59:59 1969",
+   "now_ms": -1500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Thu, 01 Jan 1970 00:00:01 GMT",
+   "now_ms": 500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Thursday, 01-Jan-70 00:00:01 GMT",
+   "now_ms": 500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Thu Jan  1 00:00:01 1970",
+   "now_ms": 500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Sun, 06 Nov 1994 08:49:37 GMT",
+   "now_ms": 784111776500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Sunday, 06-Nov-94 08:49:37 GMT",
+   "now_ms": 784111776500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Sun Nov  6 08:49:37 1994",
+   "now_ms": 784111776500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Tue, 29 Feb 2000 12:00:00 GMT",
+   "now_ms": 951825599500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Tuesday, 29-Feb-00 12:00:00 GMT",
+   "now_ms": 951825599500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Tue Feb 29 12:00:00 2000",
+   "now_ms": 951825599500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Thu, 29 Feb 2024 12:00:00 GMT",
+   "now_ms": 1709207999500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Thursday, 29-Feb-24 12:00:00 GMT",
+   "now_ms": 1709207999500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Thu Feb 29 12:00:00 2024",
+   "now_ms": 1709207999500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Tue, 19 Jan 2038 03:14:08 GMT",
+   "now_ms": 2147483647500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Tuesday, 19-Jan-38 03:14:08 GMT",
+   "now_ms": 2147483647500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Tue Jan 19 03:14:08 2038",
+   "now_ms": 2147483647500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Mon, 01 Mar 2100 00:00:00 GMT",
+   "now_ms": 4107542399500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Monday, 01-Mar-00 00:00:00 GMT",
+   "now_ms": 4107542399500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Mon Mar  1 00:00:00 2100",
+   "now_ms": 4107542399500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Tue, 29 Feb 2400 12:00:00 GMT",
+   "now_ms": 13574606399500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Tuesday, 29-Feb-00 12:00:00 GMT",
+   "now_ms": 13574606399500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Tue Feb 29 12:00:00 2400",
+   "now_ms": 13574606399500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Fri, 31 Dec 9999 12:00:00 GMT",
+   "now_ms": 253402257599500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Friday, 31-Dec-99 12:00:00 GMT",
+   "now_ms": 253402257599500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Fri Dec 31 12:00:00 9999",
+   "now_ms": 253402257599500,
+   "expected_ms": 500
+  },
+  {
+   "header": "Saturday, 07-Nov-76 12:00:00 GMT",
+   "now_ms": 1794052800000,
+   "expected_ms": 1577923200000
+  },
+  {
+   "header": "Sunday, 07-Nov-76 12:00:01 GMT",
+   "now_ms": 1794052800000,
+   "expected_ms": 0
+  }
+ ]
+}

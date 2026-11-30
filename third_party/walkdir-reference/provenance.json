@@ -1,0 +1,63 @@
+{
+  "scope": "Authenticated unchanged walkdir2.5.0 packaged Rust/manifests and original notices. Exact candidate remediation is recorded separately; no advisory, maintenance or complete distribution-rights approval.",
+  "package": {
+    "name": "walkdir",
+    "version": "2.5.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "checksum": "29790946404f91d9c5d06f9874efddea1dc06c5efe94541a7d6863108e3a5e4b"
+  },
+  "sources": {
+    "COPYING": {
+      "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
+      "upstream_path": "COPYING"
+    },
+    "Cargo.toml": {
+      "sha256": "425547c73a8eae93c39110869fd5ecac3a99a984c715ad7ab1d6a40b7efb0ee5",
+      "upstream_path": "Cargo.toml"
+    },
+    "Cargo.toml.orig": {
+      "sha256": "582ef63aacbbd705014ca5115306df84e108dc7da2b0af6587c12e697926a7d7",
+      "upstream_path": "Cargo.toml.orig"
+    },
+    "LICENSE-MIT": {
+      "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f",
+      "upstream_path": "LICENSE-MIT"
+    },
+    "README.md": {
+      "sha256": "5fc28c8211fe74af2889a2eb859127f8d543e0f94be80659c307105ed831f84b",
+      "upstream_path": "README.md"
+    },
+    "UNLICENSE": {
+      "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+      "upstream_path": "UNLICENSE"
+    },
+    "src--dent.rs": {
+      "sha256": "ca573f4533370a09851579f5940f7cd9bd121b2f30ec51d29a40afdce984683b",
+      "upstream_path": "src/dent.rs"
+    },
+    "src--error.rs": {
+      "sha256": "ba58bf6f59d196567435d4b66699a928cc237fc7c8df01dc37ab822509905b7c",
+      "upstream_path": "src/error.rs"
+    },
+    "src--lib.rs": {
+      "sha256": "3f7d673f9e278a71de2cb5f90353a44ea7803a98d49c2f72a68cb26dce8c966a",
+      "upstream_path": "src/lib.rs"
+    },
+    "src--tests--mod.rs": {
+      "sha256": "bbce9174bfdbb4a81a9000f702be056b63b439cb8f1bcac64b8569368627d56d",
+      "upstream_path": "src/tests/mod.rs"
+    },
+    "src--tests--recursive.rs": {
+      "sha256": "b6305e7cc9f905ce6b7328ac9fb5b07e5a73fa549c0b84ef890fb442d1bbcb7c",
+      "upstream_path": "src/tests/recursive.rs"
+    },
+    "src--tests--util.rs": {
+      "sha256": "ca72ef96f82bb87d8c93d13d581ebb65efcd53fffa87097a84437acecbc30faa",
+      "upstream_path": "src/tests/util.rs"
+    },
+    "src--util.rs": {
+      "sha256": "14e0da711cad4825ead21446cd61a1444fd49bab853a8a239d8cb74b2caab351",
+      "upstream_path": "src/util.rs"
+    }
+  }
+}

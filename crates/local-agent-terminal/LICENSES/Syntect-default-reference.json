@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "scope": "Supplemental upstream notices for default data shipped in the authenticated Syntect source dependency; these default syntaxes/themes are not selected at runtime. Not independent pack regeneration or complete rights/license review.",
+  "crate": {
+    "name": "syntect",
+    "version": "5.3.0",
+    "archive_sha256": "656b45c05d95a5704399aeef6bd0ddec7b2b3531b7c9e900abbf7c4d2190c925",
+    "vcs_commit": "e4670846ecf16d8832db6c43d531bec466214e27"
+  },
+  "packaged_default_asset_blob_correspondence": {
+    "assets/default.themedump": {
+      "sha256": "8b57a2118224993360b6fc5fc2fa2e9872a827f00f9c57d43da08fa42c892399",
+      "bytes": 5035,
+      "git_blob_sha1": "a5ed231ae6c1ab3f1311b033b710f663ad315dc7"
+    },
+    "assets/default_metadata.packdump": {
+      "sha256": "b1df0402dfdb84b9826b206bffafb35553c46530afcbb3c929147760056766f3",
+      "bytes": 4976,
+      "git_blob_sha1": "f321dc613d04a612d25920bd8189fe9e2affb267"
+    },
+    "assets/default_newlines.packdump": {
+      "sha256": "d740b20c12e40b678b9f1012401e1969aaa5cd55f1ab329ffeb94d746b06a5c0",
+      "bytes": 368467,
+      "git_blob_sha1": "9be1a3a827b5c51fc1d1a30f83a8df2e1eb083cd"
+    },
+    "assets/default_nonewlines.packdump": {
+      "sha256": "b61623ff9b5c36e60666d637076697ad8234116b2d53ad2ee9e3908df1c2461d",
+      "bytes": 368082,
+      "git_blob_sha1": "90f8946820e2ac8e47bce2f5d3b72fbc511f1ae2"
+    }
+  },
+  "notices": {
+    "Syntect-default-packages.txt": {
+      "source_repo": "sublimehq/Packages",
+      "source_commit": "fa6b8629c95041bf262d4c1dab95c456a0530122",
+      "source_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/sublimehq/Packages/fa6b8629c95041bf262d4c1dab95c456a0530122/LICENSE",
+      "git_blob_sha1": "d861aa7545ccc0454a4a7b1c30f145562773bb32",
+      "sha256": "6aa3901416905d6ed0fc6b0fcca75e6649f4066db3f610e9653d0e0049e139e7",
+      "bytes": 671
+    },
+    "Syntect-default-rust-syntax.txt": {
+      "source_repo": "sublimehq/Packages",
+      "source_commit": "fa6b8629c95041bf262d4c1dab95c456a0530122",
+      "source_path": "Rust/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/sublimehq/Packages/fa6b8629c95041bf262d4c1dab95c456a0530122/Rust/LICENSE.txt",
+      "git_blob_sha1": "89de354795ec7a7cdab07c091029653d3618540d",
+      "sha256": "89807acf2309bd285f033404ee78581602f3cd9b819a16ac2f0e5f60ff4a473e",
+      "bytes": 1023
+    },
+    "Syntect-default-inspired-github.txt": {
+      "source_repo": "sethlopezme/InspiredGitHub.tmtheme",
+      "source_commit": "18ddb271179e118cfc2dd83abf88b915b7328a25",
+      "source_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/sethlopezme/InspiredGitHub.tmtheme/18ddb271179e118cfc2dd83abf88b915b7328a25/LICENSE",
+      "git_blob_sha1": "953ca06490e3aee3d4dd4484ba0596fba113e05f",
+      "sha256": "64f9ec83cd852c2e9ae9c63cab529b48919427445de3c38af7683bcfcf8e5c5a",
+      "bytes": 1078
+    },
+    "Syntect-default-solarized.txt": {
+      "source_repo": "braver/Solarized",
+      "source_commit": "bcd6234b4f5f96d3fd27db079268b5757053072a",
+      "source_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/braver/Solarized/bcd6234b4f5f96d3fd27db079268b5757053072a/LICENSE",
+      "git_blob_sha1": "a89770443c15ee877e97f9b650964a6aef0c4dd3",
+      "sha256": "5dc2079d54e3f8f30fa8c1bec303bddc84da7776b677700ef083252835c0f77c",
+      "bytes": 1080
+    },
+    "Syntect-default-spacegray.txt": {
+      "source_repo": "kkga/spacegray",
+      "source_commit": "2703e93f559e212ef3895edd10d861a4383ce93d",
+      "source_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/kkga/spacegray/2703e93f559e212ef3895edd10d861a4383ce93d/LICENSE",
+      "git_blob_sha1": "d9b0a4747e0c5b7a1f00251f693c721a7f522e11",
+      "sha256": "f7f5760fa33782054db76bf6b3df7f6b8a08de5fe92dbb435d758ab637cc6e9f",
+      "bytes": 1084
+    }
+  },
+  "upstream_tree_metadata": {
+    "syntect": {
+      "url": "https://api.github.com/repos/trishume/syntect/git/trees/e4670846ecf16d8832db6c43d531bec466214e27?recursive=1",
+      "sha256": "e7d0d52d71d96f911d85c0fc0d5617dffe4f0d1e8daa817ad8afd5bf0d4cc0fb",
+      "bytes": 23616
+    },
+    "packages": {
+      "url": "https://api.github.com/repos/sublimehq/Packages/git/trees/fa6b8629c95041bf262d4c1dab95c456a0530122?recursive=1",
+      "sha256": "05554c5881cdf86b4ec2412586f230b2b4bed7a7359cc0244000d4ffb513285d",
+      "bytes": 321821
+    },
+    "inspired-github": {
+      "url": "https://api.github.com/repos/sethlopezme/InspiredGitHub.tmtheme/git/trees/18ddb271179e118cfc2dd83abf88b915b7328a25?recursive=1",
+      "sha256": "23c768b2ecfa9f6c791bfc04f54fe985b9e7997616db289467a252be85ff2725",
+      "bytes": 3592
+    },
+    "solarized": {
+      "url": "https://api.github.com/repos/braver/Solarized/git/trees/bcd6234b4f5f96d3fd27db079268b5757053072a?recursive=1",
+      "sha256": "addc1c9ff4afe1ca9456923147e446294c15c8e74e994d8519d7a5d4eee8a438",
+      "bytes": 3723
+    },
+    "spacegray": {
+      "url": "https://api.github.com/repos/kkga/spacegray/git/trees/2703e93f559e212ef3895edd10d861a4383ce93d?recursive=1",
+      "sha256": "16b03b9270d3598d3ff2132e8e5bb1de448a7c831dcf6c15b7a0ff079d76e7d3",
+      "bytes": 112223
+    }
+  },
+  "full_project_inventory_provenance_sha256": "ff4bea200b3cb09e3c9a0b409d6c9b2cf004df9c686f28063cf994f5b6efd820",
+  "runtime_default_assets_selected": false,
+  "source_packs_independently_regenerated": false,
+  "complete_asset_rights_or_license_review": false,
+  "application_or_library_publication_license_selected": false
+}

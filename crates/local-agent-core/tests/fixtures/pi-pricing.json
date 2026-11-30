@@ -1,0 +1,1678 @@
+{
+  "scope": "Actual pinned calculateCost corpus; explicit fictional rates and counters, no inference or invoices",
+  "passed": true,
+  "pi_version": "0.85.1",
+  "pi_commit": "71dca871bc80b6bc97be37f0ca3189399d651fff",
+  "provider_requests": 0,
+  "calculation_stubbed": false,
+  "oracle_sha256": "42610d47fe293d99f4b05b147971e181c7312ea47c9be2906a4803955276a8a4",
+  "cases": [
+    {
+      "name": "zero",
+      "counts": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        }
+      },
+      "expected": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total": 0
+      }
+    },
+    {
+      "name": "uncached",
+      "counts": {
+        "input": 12500,
+        "output": 7,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        }
+      },
+      "expected": {
+        "input": 0.024999999999999998,
+        "output": 0.000049,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total": 0.025049
+      }
+    },
+    {
+      "name": "read",
+      "counts": {
+        "input": 1000,
+        "output": 7,
+        "cache_read": 11000,
+        "cache_write": 0,
+        "cache_write_1h": 0
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        }
+      },
+      "expected": {
+        "input": 0.002,
+        "output": 0.000049,
+        "cache_read": 0.0022,
+        "cache_write": 0,
+        "total": 0.004249
+      }
+    },
+    {
+      "name": "write",
+      "counts": {
+        "input": 1000,
+        "output": 7,
+        "cache_read": 1000,
+        "cache_write": 5000,
+        "cache_write_1h": 0
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        }
+      },
+      "expected": {
+        "input": 0.002,
+        "output": 0.000049,
+        "cache_read": 0.0002,
+        "cache_write": 0.015,
+        "total": 0.017249
+      }
+    },
+    {
+      "name": "one-hour-write",
+      "counts": {
+        "input": 1000,
+        "output": 7,
+        "cache_read": 1000,
+        "cache_write": 5000,
+        "cache_write_1h": 5000
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        }
+      },
+      "expected": {
+        "input": 0.002,
+        "output": 0.000049,
+        "cache_read": 0.0002,
+        "cache_write": 0.02,
+        "total": 0.022249
+      }
+    },
+    {
+      "name": "mixed-write",
+      "counts": {
+        "input": 1000,
+        "output": 7,
+        "cache_read": 1000,
+        "cache_write": 5000,
+        "cache_write_1h": 2400
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        }
+      },
+      "expected": {
+        "input": 0.002,
+        "output": 0.000049,
+        "cache_read": 0.0002,
+        "cache_write": 0.0174,
+        "total": 0.019649
+      }
+    },
+    {
+      "name": "free",
+      "counts": {
+        "input": 1000000,
+        "output": 500,
+        "cache_read": 500000,
+        "cache_write": 50000,
+        "cache_write_1h": 25000
+      },
+      "schedule": {
+        "rates": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "cache_write": 0
+        }
+      },
+      "expected": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total": 0
+      }
+    },
+    {
+      "name": "fractional-rates",
+      "counts": {
+        "input": 12345,
+        "output": 987,
+        "cache_read": 6543,
+        "cache_write": 2100,
+        "cache_write_1h": 1111
+      },
+      "schedule": {
+        "rates": {
+          "input": 0.123456789,
+          "output": 0.234567891,
+          "cache_read": 0.0123456789,
+          "cache_write": 0.345678912
+        }
+      },
+      "expected": {
+        "input": 0.0015240740602049999,
+        "output": 0.000231518508417,
+        "cache_read": 0.0000807777770427,
+        "cache_write": 0.000616197429126,
+        "total": 0.0024525677747906996
+      }
+    },
+    {
+      "name": "tier-0",
+      "counts": {
+        "input": 0,
+        "output": 17,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 1000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0,
+        "output": 0.00011899999999999999,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total": 0.00011899999999999999
+      }
+    },
+    {
+      "name": "tier-1",
+      "counts": {
+        "input": 1,
+        "output": 17,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 1000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.000002,
+        "output": 0.00011899999999999999,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total": 0.00012099999999999999
+      }
+    },
+    {
+      "name": "tier-999",
+      "counts": {
+        "input": 999,
+        "output": 17,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 1000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.0019979999999999998,
+        "output": 0.00011899999999999999,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total": 0.002117
+      }
+    },
+    {
+      "name": "tier-1000",
+      "counts": {
+        "input": 1000,
+        "output": 17,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 1000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.002,
+        "output": 0.00011899999999999999,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total": 0.0021190000000000002
+      }
+    },
+    {
+      "name": "tier-1001",
+      "counts": {
+        "input": 1001,
+        "output": 17,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 1000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.001001,
+        "output": 0.000068,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total": 0.0010689999999999999
+      }
+    },
+    {
+      "name": "tier-9999",
+      "counts": {
+        "input": 9999,
+        "output": 17,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 1000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.009999,
+        "output": 0.000068,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total": 0.010067
+      }
+    },
+    {
+      "name": "tier-10000",
+      "counts": {
+        "input": 10000,
+        "output": 17,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 1000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.01,
+        "output": 0.000068,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total": 0.010068
+      }
+    },
+    {
+      "name": "tier-10001",
+      "counts": {
+        "input": 10001,
+        "output": 17,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 1000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.040004,
+        "output": 0.00023799999999999998,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total": 0.040242
+      }
+    },
+    {
+      "name": "tier-99999",
+      "counts": {
+        "input": 99999,
+        "output": 17,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 1000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.39999599999999996,
+        "output": 0.00023799999999999998,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total": 0.400234
+      }
+    },
+    {
+      "name": "tier-100000",
+      "counts": {
+        "input": 100000,
+        "output": 17,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 1000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.39999999999999997,
+        "output": 0.00023799999999999998,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total": 0.400238
+      }
+    },
+    {
+      "name": "tier-100001",
+      "counts": {
+        "input": 100001,
+        "output": 17,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 1000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.40000399999999997,
+        "output": 0.00023799999999999998,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total": 0.400242
+      }
+    },
+    {
+      "name": "tier-includes-read",
+      "counts": {
+        "input": 500,
+        "output": 5,
+        "cache_read": 10500,
+        "cache_write": 0,
+        "cache_write_1h": 0
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.002,
+        "output": 0.00007,
+        "cache_read": 0.004200000000000001,
+        "cache_write": 0,
+        "total": 0.006270000000000001
+      }
+    },
+    {
+      "name": "tier-includes-write",
+      "counts": {
+        "input": 500,
+        "output": 5,
+        "cache_read": 0,
+        "cache_write": 10500,
+        "cache_write_1h": 10000
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.002,
+        "output": 0.00007,
+        "cache_read": 0,
+        "cache_write": 0.083,
+        "total": 0.08507
+      }
+    },
+    {
+      "name": "mixed-0",
+      "counts": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "total": 0
+      }
+    },
+    {
+      "name": "mixed-1",
+      "counts": {
+        "input": 2111,
+        "output": 17,
+        "cache_read": 1234,
+        "cache_write": 345,
+        "cache_write_1h": 123
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.004222,
+        "output": 0.00011899999999999999,
+        "cache_read": 0.00024680000000000004,
+        "cache_write": 0.001158,
+        "total": 0.0057458000000000006
+      }
+    },
+    {
+      "name": "mixed-2",
+      "counts": {
+        "input": 4222,
+        "output": 34,
+        "cache_read": 2468,
+        "cache_write": 690,
+        "cache_write_1h": 246
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.008444,
+        "output": 0.00023799999999999998,
+        "cache_read": 0.0004936000000000001,
+        "cache_write": 0.002316,
+        "total": 0.011491600000000001
+      }
+    },
+    {
+      "name": "mixed-3",
+      "counts": {
+        "input": 6333,
+        "output": 51,
+        "cache_read": 3702,
+        "cache_write": 1035,
+        "cache_write_1h": 369
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.006333,
+        "output": 0.000204,
+        "cache_read": 0.00037020000000000005,
+        "cache_write": 0.001737,
+        "total": 0.008644200000000001
+      }
+    },
+    {
+      "name": "mixed-4",
+      "counts": {
+        "input": 8444,
+        "output": 68,
+        "cache_read": 4936,
+        "cache_write": 1380,
+        "cache_write_1h": 492
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.008444,
+        "output": 0.000272,
+        "cache_read": 0.0004936000000000001,
+        "cache_write": 0.002316,
+        "total": 0.0115256
+      }
+    },
+    {
+      "name": "mixed-5",
+      "counts": {
+        "input": 10555,
+        "output": 85,
+        "cache_read": 6170,
+        "cache_write": 1725,
+        "cache_write_1h": 615
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.010555,
+        "output": 0.00033999999999999997,
+        "cache_read": 0.000617,
+        "cache_write": 0.002895,
+        "total": 0.014407
+      }
+    },
+    {
+      "name": "mixed-6",
+      "counts": {
+        "input": 12666,
+        "output": 102,
+        "cache_read": 7404,
+        "cache_write": 2070,
+        "cache_write_1h": 738
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.050664,
+        "output": 0.001428,
+        "cache_read": 0.0029616000000000004,
+        "cache_write": 0.013896,
+        "total": 0.0689496
+      }
+    },
+    {
+      "name": "mixed-7",
+      "counts": {
+        "input": 14777,
+        "output": 119,
+        "cache_read": 8638,
+        "cache_write": 2415,
+        "cache_write_1h": 861
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.059107999999999994,
+        "output": 0.001666,
+        "cache_read": 0.0034552000000000003,
+        "cache_write": 0.016212,
+        "total": 0.0804412
+      }
+    },
+    {
+      "name": "mixed-8",
+      "counts": {
+        "input": 16888,
+        "output": 136,
+        "cache_read": 9872,
+        "cache_write": 2760,
+        "cache_write_1h": 984
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.067552,
+        "output": 0.0019039999999999999,
+        "cache_read": 0.003948800000000001,
+        "cache_write": 0.018528,
+        "total": 0.09193280000000001
+      }
+    },
+    {
+      "name": "mixed-9",
+      "counts": {
+        "input": 18999,
+        "output": 153,
+        "cache_read": 11106,
+        "cache_write": 3105,
+        "cache_write_1h": 1107
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.075996,
+        "output": 0.002142,
+        "cache_read": 0.0044424,
+        "cache_write": 0.020844,
+        "total": 0.1034244
+      }
+    },
+    {
+      "name": "mixed-10",
+      "counts": {
+        "input": 21110,
+        "output": 170,
+        "cache_read": 12340,
+        "cache_write": 3450,
+        "cache_write_1h": 1230
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.08444,
+        "output": 0.00238,
+        "cache_read": 0.004936,
+        "cache_write": 0.02316,
+        "total": 0.114916
+      }
+    },
+    {
+      "name": "mixed-11",
+      "counts": {
+        "input": 23221,
+        "output": 187,
+        "cache_read": 13574,
+        "cache_write": 3795,
+        "cache_write_1h": 1353
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.092884,
+        "output": 0.002618,
+        "cache_read": 0.005429600000000001,
+        "cache_write": 0.025476,
+        "total": 0.1264076
+      }
+    },
+    {
+      "name": "mixed-12",
+      "counts": {
+        "input": 25332,
+        "output": 204,
+        "cache_read": 14808,
+        "cache_write": 4140,
+        "cache_write_1h": 1476
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.101328,
+        "output": 0.002856,
+        "cache_read": 0.005923200000000001,
+        "cache_write": 0.027792,
+        "total": 0.1378992
+      }
+    },
+    {
+      "name": "mixed-13",
+      "counts": {
+        "input": 27443,
+        "output": 221,
+        "cache_read": 16042,
+        "cache_write": 4485,
+        "cache_write_1h": 1599
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.109772,
+        "output": 0.003094,
+        "cache_read": 0.0064168,
+        "cache_write": 0.030108,
+        "total": 0.1493908
+      }
+    },
+    {
+      "name": "mixed-14",
+      "counts": {
+        "input": 29554,
+        "output": 238,
+        "cache_read": 17276,
+        "cache_write": 4830,
+        "cache_write_1h": 1722
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.11821599999999999,
+        "output": 0.003332,
+        "cache_read": 0.006910400000000001,
+        "cache_write": 0.032424,
+        "total": 0.1608824
+      }
+    },
+    {
+      "name": "mixed-15",
+      "counts": {
+        "input": 31665,
+        "output": 255,
+        "cache_read": 18510,
+        "cache_write": 5175,
+        "cache_write_1h": 1845
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.12666,
+        "output": 0.00357,
+        "cache_read": 0.007404000000000001,
+        "cache_write": 0.03474,
+        "total": 0.17237399999999997
+      }
+    },
+    {
+      "name": "mixed-16",
+      "counts": {
+        "input": 33776,
+        "output": 272,
+        "cache_read": 19744,
+        "cache_write": 5520,
+        "cache_write_1h": 1968
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.135104,
+        "output": 0.0038079999999999998,
+        "cache_read": 0.007897600000000001,
+        "cache_write": 0.037056,
+        "total": 0.18386560000000002
+      }
+    },
+    {
+      "name": "mixed-17",
+      "counts": {
+        "input": 35887,
+        "output": 289,
+        "cache_read": 20978,
+        "cache_write": 5865,
+        "cache_write_1h": 2091
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.14354799999999998,
+        "output": 0.004046,
+        "cache_read": 0.008391200000000001,
+        "cache_write": 0.039372,
+        "total": 0.19535719999999998
+      }
+    },
+    {
+      "name": "mixed-18",
+      "counts": {
+        "input": 37998,
+        "output": 306,
+        "cache_read": 22212,
+        "cache_write": 6210,
+        "cache_write_1h": 2214
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.151992,
+        "output": 0.004284,
+        "cache_read": 0.0088848,
+        "cache_write": 0.041688,
+        "total": 0.2068488
+      }
+    },
+    {
+      "name": "mixed-19",
+      "counts": {
+        "input": 40109,
+        "output": 323,
+        "cache_read": 23446,
+        "cache_write": 6555,
+        "cache_write_1h": 2337
+      },
+      "schedule": {
+        "rates": {
+          "input": 2,
+          "output": 7,
+          "cache_read": 0.2,
+          "cache_write": 3
+        },
+        "tiers": [
+          {
+            "input_tokens_above": 20000,
+            "rates": {
+              "input": 4,
+              "output": 14,
+              "cache_read": 0.4,
+              "cache_write": 6
+            }
+          },
+          {
+            "input_tokens_above": 10000,
+            "rates": {
+              "input": 1,
+              "output": 4,
+              "cache_read": 0.1,
+              "cache_write": 1.5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "input": 0.160436,
+        "output": 0.004522,
+        "cache_read": 0.0093784,
+        "cache_write": 0.044004,
+        "total": 0.2183404
+      }
+    }
+  ]
+}

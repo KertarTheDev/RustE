@@ -1,0 +1,15 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -240,7 +240,11 @@
+ 
+         // Our goal is to prevent the compiler from inferring that the value held inside the
+         // resulting `Choice` struct is really a `bool` instead of a `u8`.
+-        Choice(black_box(input))
++        // Preserve the boolean invariant in release builds as well: safe callers
++        // must not make Ordering::conditional_select produce an invalid enum.
++        // Mask BEFORE the barrier so the optimizer cannot infer a boolean range
++        // for the value returned by the barrier. Valid 0/1 inputs are unchanged.
++        Choice(black_box(input & 1))
+     }
+ }
+ 

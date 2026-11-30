@@ -1,0 +1,22 @@
+{
+  "scope": "Pinned modified Unicode-segmentation dependency and immutable generated partition fixture. Broader publication/source/rights review remains separate.",
+  "package": {
+    "name": "unicode-segmentation",
+    "version": "1.13.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "checksum": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8"
+  },
+  "modified_files": {
+    "src/grapheme.rs": "d96ae8e45f071149cbb9a256545422575f3bcc4f7e5c1abdf59618c2592d6931",
+    "src/sentence.rs": "6f1129ce17068b26e0105897b7a87142f2ad7d119587b92aa0726d6510970c49"
+  },
+  "patch_sha256": "b7274bb76411f7849eddab85c217b871f0a3e69ee603b79a9804249ebcab384e",
+  "fixture_sha256": "52b9609d96660413c21f51e8f9d15667213f628c05b7c228e54585865bd4c373",
+  "licenses": {
+    "Unicode-segmentation-MIT.txt": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0",
+    "Unicode-segmentation-APACHE.txt": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "Unicode-segmentation-COPYRIGHT.txt": "23860c2a7b5d96b21569afedf033469bab9fe14a1b24a35068b8641c578ce24d"
+  },
+  "local_source": "../../third_party/unicode-segmentation",
+  "local_provenance": "../../third_party/unicode-segmentation-provenance.json"
+}

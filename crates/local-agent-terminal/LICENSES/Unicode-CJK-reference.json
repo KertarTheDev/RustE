@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "scope": "Unicode 17 Script_Extensions membership for the five scripts in actual Pi cjkBreakRegex, not a terminal-font/width equivalence claim",
+  "version": "17.0.0",
+  "scalar_range_compared": "0..0x10ffff",
+  "membership_equal": true,
+  "ranges": 66,
+  "code_points": 116198,
+  "node": {
+    "node": "v22.23.3",
+    "unicode": "17.0",
+    "icu": "78.3",
+    "executable": "/home/codex/projects/photosorter/.runtime/node-v22.23.3-linux-x64/bin/node"
+  },
+  "node_sha256": "fde6a4bf8d0562f7751d1a2d6cb9b417c4cfe107bbcb0aa3e9a24e125e348f48",
+  "pi_utils_source_sha256": "014e017a0cb45d8f4e07af6e472c282c6dec7c5856a335a3e3beeb6054f385d3",
+  "pi_utils_module_sha256": "5616d6b136e7ebbdae5a0626e586a1edafb21c3b5ed8dc1ce5108f26444a1f5c",
+  "generator_sha256": "67fc428e7c3939dc122753b9a8247d285612faf34707ff5ba6956c395dd6817b",
+  "generated_sha256": "1bfe96d12b66477102ffe489e367ef43b0832cf017e083cab716742e31164c6d",
+  "inputs": {
+    "version": "17.0.0",
+    "purpose": "Pinned script/script-extension inputs for Pi-compatible CJK word boundaries; development generation only, never downloaded at runtime",
+    "files": {
+      "Scripts.txt": {
+        "url": "https://www.unicode.org/Public/17.0.0/ucd/Scripts.txt",
+        "sha256": "9f5e50d3abaee7d6ce09480f325c706f485ae3240912527e651954d2d6b035bf",
+        "bytes": 192460
+      },
+      "ScriptExtensions.txt": {
+        "url": "https://www.unicode.org/Public/17.0.0/ucd/ScriptExtensions.txt",
+        "sha256": "ec2107e58825a1586acee8e0911ce18260394ac8b87e535ca325f1ccbeb06bc6",
+        "bytes": 20707
+      },
+      "LICENSE.txt": {
+        "source": "third_party/unicode-casefold/LICENSE.txt",
+        "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+      }
+    }
+  },
+  "network_used_for_generation": false,
+  "normal_dependencies_added": false,
+  "tests": {
+    "passed": 3,
+    "command": "python3 -m unittest discover -s tests -p test_terminal_cjk.py -v"
+  },
+  "generator": "scripts/generate_terminal_cjk.py (development only, full source checkout)",
+  "generated_source": "src/markdown/table/cjk.rs"
+}

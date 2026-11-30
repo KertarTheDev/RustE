@@ -1,0 +1,29 @@
+{
+  "scope": "Authenticated unchanged Bit-vec0.8.0 Rust/manifests and MIT/Apache notices for storage, owned iterator and change-flag corrections. No current advisory, maintenance or full rights/audit approval.",
+  "package": {
+    "name": "bit-vec",
+    "version": "0.8.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "checksum": "5e764a1d40d510daf35e07be9eb06e75770908c27d411ee6c92109c9840eaaf7"
+  },
+  "sources": {
+    "src/lib.rs": {
+      "sha256": "2c570ee7e33315cb8f1cbb33bbb91aee9b4b9dc8521f488837414e890a149084"
+    },
+    "benches/bench.rs": {
+      "sha256": "b0f3cd80ea37456a4ba7dee46f3aef0a143c7ab88418b8ca8e0661b9bb741d2a"
+    },
+    "Cargo.toml": {
+      "sha256": "3ffdb0eaead44d902d6db061fec67c139107b79a1044b974fa56560644cb3a92"
+    },
+    "Cargo.toml.orig": {
+      "sha256": "99e3debf7264df3cf0b68d10877d3ad57d4a1025cf5aa9bb651336c4ea33cf69"
+    },
+    "LICENSE-APACHE": {
+      "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90"
+    },
+    "LICENSE-MIT": {
+      "sha256": "f51ac2c59a222f7476ce507ca879960e2b64ea64bb2786eefdbeb7b0b538d1b7"
+    }
+  }
+}

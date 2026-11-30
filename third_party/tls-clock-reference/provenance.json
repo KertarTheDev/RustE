@@ -1,0 +1,32 @@
+{
+  "scope": "Authenticated upstream TimeProvider contract and licenses; the local implementation replaces only the std wall-clock conversion and preserves the Option failure contract. Not a full Rustls review.",
+  "package": {
+    "name": "rustls",
+    "version": "0.23.46",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "checksum": "48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf",
+    "dependencies": [
+      "log",
+      "once_cell",
+      "ring",
+      "rustls-pki-types",
+      "rustls-webpki",
+      "subtle",
+      "zeroize"
+    ]
+  },
+  "sources": {
+    "src/time_provider.rs": {
+      "sha256": "cdc75369bb353ca1edfb1d700a6467e42779c1c0cba5d5bd7d9f67f392ea92b1"
+    },
+    "LICENSE-APACHE": {
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    "LICENSE-MIT": {
+      "sha256": "709e3175b4212f7b13aa93971c9f62ff8c69ec45ad8c6532a7e0c41d7a7d6f8c"
+    },
+    "LICENSE-ISC": {
+      "sha256": "7cfafc877eccc46c0e346ccbaa5c51bb6b894d2b818e617d970211e232785ad4"
+    }
+  }
+}

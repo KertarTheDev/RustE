@@ -1,0 +1,9 @@
+version = 1
+project = "."
+system_prompt = "SYSTEM.md"
+tools = ["list_files", "read_file", "search_files"]
+
+[model]
+base_url = "http://127.0.0.1:8080/v1"
+model = "replace-with-your-model"
+api_key_env = "RUSTE_API_KEY"

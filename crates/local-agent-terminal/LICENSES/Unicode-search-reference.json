@@ -1,0 +1,31 @@
+{
+  "version": "17.0.0",
+  "license": "Unicode-3.0",
+  "scope": "Generated simple/common folding for literal rendered-document search; no runtime input/download",
+  "input": {
+    "url": "https://www.unicode.org/Public/17.0.0/ucd/CaseFolding.txt",
+    "sha256": "ff8d8fefbf123574205085d6714c36149eb946d717a0c585c27f0f4ef58c4183"
+  },
+  "license_sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+  "generator": {
+    "path": "scripts/generate_transcript_search.py",
+    "sha256": "1d9a221b136f15cec2f2175d4b08caae615d70f612620733221e3dca1dcbd948"
+  },
+  "mappings": 1512,
+  "generated": {
+    "path": "src/search/fold.rs",
+    "sha256": "b40b827b9cba79483e9b639b3c9764a420d499bb63cbe8542da6ebcb77cc1c02"
+  },
+  "actual_original_comparison": {
+    "path": "docs/transcript-search-fold-reference-2026-11-10.json",
+    "sha256": "4eea1a9b86b237614844a44aa44cfcc64f0228553fab546663615d1eeb415f6a",
+    "mappings": 1512,
+    "controls": 7
+  },
+  "original_vectors": {
+    "path": "docs/pi-transcript-search-reference-2026-11-10.json",
+    "sha256": "0a2050fbff9603295bce967e7fe394a8fc594c91db5a66bd68e233be71b9e521",
+    "vectors": 76,
+    "cache_steps": 10
+  }
+}

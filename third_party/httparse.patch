@@ -1,0 +1,33 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -794,6 +794,9 @@
+ #[allow(missing_docs)]
+ // WARNING: Exported for internal benchmarks, not fit for public consumption
+ pub fn parse_method<'a>(bytes: &mut Bytes<'a>) -> Result<&'a str> {
++    // Callers of this safe helper may already have advanced the iterator.
++    // Only bytes validated by this invocation belong in the returned string.
++    bytes.commit();
+     const GET: [u8; 4] = *b"GET ";
+     const POST: [u8; 4] = *b"POST";
+     match bytes.peek_n::<[u8; 4]>(4) {
+@@ -909,6 +912,9 @@
+ #[allow(missing_docs)]
+ // WARNING: Exported for internal benchmarks, not fit for public consumption
+ pub fn parse_uri<'a>(bytes: &mut Bytes<'a>) -> Result<&'a str> {
++    // Callers of this safe helper may already have advanced the iterator.
++    // Only bytes validated by this invocation belong in the returned string.
++    bytes.commit();
+     let start = bytes.pos();
+     simd::match_uri_vectored(bytes);
+     let end = bytes.pos();
+@@ -1335,6 +1341,10 @@
+             _ => return Err(InvalidChunkSize),
+         }
+     }
++    // A chunk size requires at least one hexadecimal digit, including zero.
++    if count == 0 {
++        return Err(InvalidChunkSize);
++    }
+     Ok(Status::Complete((bytes.pos(), size)))
+ }
+ 

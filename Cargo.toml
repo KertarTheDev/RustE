@@ -1,0 +1,55 @@
+[package]
+name = "ruste"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "MIT"
+publish = false
+description = "Configurable, local-first Rust agent runtime and CLI"
+
+[workspace]
+resolver = "3"
+members = [
+    "crates/local-agent-core",
+    "crates/local-agent-openai",
+    "crates/local-agent-terminal",
+]
+exclude = ["examples/consumer"]
+
+[dependencies]
+local-agent-core = { path = "crates/local-agent-core", features = ["file-journal"] }
+local-agent-openai = { path = "crates/local-agent-openai" }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+sha2 = { version = "=0.11.1", default-features = false }
+toml = "=1.1.8"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "=0.2.191"
+rustix = { version = "=1.1.6", features = ["fs", "process", "termios", "event", "net", "time"] }
+seccompiler = "=0.5.0"
+signal-hook = { version = "=0.4.5", default-features = false }
+
+[patch.crates-io]
+ureq = { path = "third_party/ureq" }
+subtle = { path = "third_party/subtle" }
+rustls-webpki = { path = "third_party/rustls-webpki" }
+httparse = { path = "third_party/httparse" }
+ureq-proto = { path = "third_party/ureq-proto" }
+pulldown-cmark = { path = "third_party/pulldown-cmark" }
+bit-vec = { path = "third_party/bit-vec" }
+walkdir = { path = "third_party/walkdir" }
+unicode-segmentation = { path = "third_party/unicode-segmentation" }
+unicode-width = { path = "third_party/unicode-width" }
+flate2 = { path = "third_party/flate2" }
+syntect = { path = "third_party/syntect" }
+
+[profile.test.package.regex-automata]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[lints.rust]
+unsafe_code = "deny"

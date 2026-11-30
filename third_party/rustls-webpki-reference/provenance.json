@@ -1,0 +1,38 @@
+{
+  "package": {
+    "name": "rustls-webpki",
+    "version": "0.103.16",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "checksum": "4443b1b6d39d7c663139942cc4558262562d2c84123bb6282ef177009ca8b281"
+  },
+  "sources": {
+    "Cargo.toml": {
+      "sha256": "5b759da0e12ee54e9b3ee5e0d3fac82e0ecee11317d464f9dfbb53e9d73d0948"
+    },
+    "LICENSE": {
+      "sha256": "5b698ca13897be3afdb7174256fa1574f8c6892b8bea1a66dd6469d3fe27885a"
+    },
+    "src/cert.rs": {
+      "sha256": "1a4da3c745a72f61e8e95f222fc5847cb4779a4de524f4d6d09ae1d25b27c001"
+    },
+    "src/end_entity.rs": {
+      "sha256": "4a7036833722eb82d608b64d473ff63942cbad4b432eb83984fa3861a01e5655"
+    },
+    "src/error.rs": {
+      "sha256": "761c1133b486f0bc4b4dc00c94fc75089d26d9879b2d35fc25e846b8c18286cc"
+    },
+    "src/verify_cert.rs": {
+      "sha256": "73e60395e81a8c2ac7c276ee49bd501208876855fd820d83c386ce29f376c4d8"
+    },
+    "src/subject_name/mod.rs": {
+      "sha256": "4415187af1bb98ac076d5a0e8b5f224f173bae006629bd35bb465cd0f11e7130"
+    },
+    "src/subject_name/dns_name.rs": {
+      "sha256": "c5989e0e46973d8d6a3e94608aad7964089f25599c1f326a6ac30f85204c8328"
+    },
+    "src/subject_name/ip_address.rs": {
+      "sha256": "e76e24bfb15d367732fccd4cc0ebae3bb3970d4a209b7c30a67263ab14200185"
+    }
+  },
+  "scope": "Authenticated unmodified sources and ISC notice for the local certificate policy and OID patch. Complete original file hashes retained in patch provenance."
+}
