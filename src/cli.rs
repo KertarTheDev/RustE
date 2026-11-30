@@ -15,7 +15,6 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 use std::{
     ffi::{OsStr, OsString},
-    fs,
     io::{self, BufRead, IsTerminal, Read, Write},
     path::{Path, PathBuf},
     sync::{
@@ -138,9 +137,15 @@ pub fn run(arguments: impl IntoIterator<Item = OsString>) -> Result<()> {
 }
 
 fn init(destination: &Path) -> Result<()> {
-    fs::create_dir(destination)
+    let target = std::env::current_dir()?.join(destination);
+    let name = target.file_name().ok_or("Choose a new project directory")?;
+    let parent_path = target
+        .parent()
+        .ok_or("Choose a project with an existing parent directory")?;
+    let parent = fsx::open_absolute(parent_path, fsx::DIR)?;
+    fsx::mkdir(&parent, name, 0o700)
         .map_err(|error| format!("Create a new starter directory: {error}"))?;
-    let root = fsx::open_absolute(&std::env::current_dir()?.join(destination), fsx::DIR)?;
+    let root = fsx::beneath(&parent, Path::new(name), fsx::DIR)?;
     for (name, text) in [
         ("ruste.toml", include_str!("../templates/ruste.toml")),
         ("SYSTEM.md", include_str!("../templates/SYSTEM.md")),

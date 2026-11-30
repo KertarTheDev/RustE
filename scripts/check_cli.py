@@ -137,12 +137,13 @@ class Cli(unittest.TestCase):
             "ALL_PROXY": "http://127.0.0.1:9",
         }
         self.run_cli("init", str(self.project), profile=False)
+        self.assertEqual(self.project.stat().st_mode & 0o777, 0o700)
 
     def run_cli(self, *args, success=True, profile=True, prompt=None):
         config = ["--config", self.config] if profile else []
         process = subprocess.run(
             [OPTIONS.binary, *config, *args], env=self.env, cwd=self.trial,
-            text=True, capture_output=True, input=prompt, timeout=25,
+            text=True, capture_output=True, input=prompt, timeout=25, umask=0o002,
         )
         self.assertEqual(process.returncode == 0, success, process.stdout + process.stderr)
         return process
