@@ -36,7 +36,8 @@ collections or original Photosorter history. Preserve the pinned notices and
 third-party patches. Attach the binary kit, vendored SDK and `SHA256SUMS` to the
 same commit.
 
-Push the standalone source and CI to the user's empty private RustE repository.
-Check the exact CI revision and assemble a draft tagged release. The repository
-owner controls visibility. After publication, verify the public clone and
-download from a detached directory.
+Push the reviewed standalone source and CI to the RustE repository. Confirm
+the exact commit passes hosted CI. Create a draft release for that commit and
+verify the uploaded downloads against the local checksums before publishing it.
+The repository owner controls visibility. After publication, verify the public
+clone and release downloads from a detached directory.

@@ -117,8 +117,11 @@ def write_archive(destination, prefix, files, metadata):
 def binary_document(path):
     folders = path.relative_to(ROOT).parts[:-1]
     if not folders:
-        return path.name in {"README.md", "LICENSE", "dependency-sources.json",
-                             "two-face-acknowledgements.md.gz"}
+        return path.name in {
+            "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md",
+            "SECURITY.md", "LICENSE", "dependency-sources.json",
+            "two-face-acknowledgements.md.gz",
+        }
     if folders[0] in {"docs", "examples"} or "LICENSES" in folders:
         return True
     if folders[0] == "crates":
