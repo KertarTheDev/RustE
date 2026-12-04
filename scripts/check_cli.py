@@ -185,6 +185,27 @@ class Cli(unittest.TestCase):
             if slave is not None:
                 os.close(slave)
 
+    def test_recover_session_tail(self):
+        with endpoint(lambda _: completion("fixture reply")) as model:
+            self.profile(model)
+            self.approve()
+            self.run_cli("run", "--prompt", "save this conversation")
+            journal, = self.state.rglob("session-*.journal")
+            committed = journal.read_bytes()
+            with journal.open("ab") as stream:
+                stream.write(b"\x01")
+            self.run_cli("run", "--prompt", "resume", success=False)
+            self.assertEqual(journal.read_bytes(), committed + b"\x01")
+            self.assertIn("Discarded 1 ", self.run_cli("recover", "--session").stdout)
+            self.assertEqual(journal.read_bytes(), committed)
+            self.assertIn("Discarded 0 ", self.run_cli("recover", "--session").stdout)
+            self.assertEqual(len(model.requests), 1)
+            damaged = b"!" + committed[1:]
+            journal.write_bytes(damaged)
+            self.run_cli("recover", "--session", success=False)
+            self.assertEqual(journal.read_bytes(), damaged)
+            self.assertEqual(len(model.requests), 1)
+
     def test_approval_and_reuse(self):
         with endpoint(lambda _: completion("first response")) as model:
             self.profile(model, ["list_files"])

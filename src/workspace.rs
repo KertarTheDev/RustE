@@ -435,10 +435,11 @@ impl Workspace {
         for (index, change) in record.changes.iter().enumerate() {
             let slot = index.to_string();
             let (parent, name) = self.transaction_parent(change)?;
-            if node_at(&parent, Path::new(&name))? != change.prior {
+            if scan_node(&parent, Path::new(&name), true)? != change.prior {
                 return fail("Workspace changed during publication; run ruste recover");
             }
             if change.prior.is_some() {
+                parent.sync_all()?;
                 rename(&parent, &name, &transaction.before, OsStr::new(&slot))?;
                 if node_at(&transaction.before, Path::new(&slot))? != change.prior {
                     // A concurrent editor replaced the object between check and
@@ -745,6 +746,10 @@ impl<F: Fn(&Path) -> bool> Scanner<'_, F> {
     }
 }
 fn node_at(folder: &File, path: &Path) -> Result<Option<Node>> {
+    scan_node(folder, path, false)
+}
+
+fn scan_node(folder: &File, path: &Path, sync: bool) -> Result<Option<Node>> {
     let Some(file) = (match fsx::beneath(folder, path, fsx::READ) {
         Ok(file) => Some(file),
         Err(rustix::io::Errno::NOENT) => None,
@@ -759,7 +764,7 @@ fn node_at(folder: &File, path: &Path) -> Result<Option<Node>> {
         result: BTreeMap::new(),
         bytes: 0,
         skip: |_: &Path| false,
-        sync: false,
+        sync,
         root: folder,
     };
     Ok(Some(scanner.item(&file, path, None, 0)?))

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.1
+
+- Recover an incomplete final session frame explicitly with `ruste recover --session`.
+- Flush validated workspace preimages before moving them to undo storage.
+
 ## v0.1.0
 
 - Linux x86-64 CLI with profiles for the workspace, system prompt, model and

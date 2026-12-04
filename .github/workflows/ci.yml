@@ -39,7 +39,8 @@ jobs:
           cargo test --locked --offline -p local-agent-core --no-default-features
           cargo build --locked --offline --bin ruste
           python3 -B scripts/check_cli.py target/debug/ruste \
-            Cli.test_approval_and_reuse Cli.test_create_and_undo Cli.test_reviewer_cannot_approve_invalid_authority
+            Cli.test_approval_and_reuse Cli.test_create_and_undo Cli.test_reviewer_cannot_approve_invalid_authority \
+            Cli.test_recover_session_tail
       - name: Exercise the SDK consumer workspace
         run: |
           cargo run --locked --offline -p local-agent-core --example echo -- hello

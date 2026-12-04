@@ -10,7 +10,7 @@ use crate::{
     harness::{AgentEvent, Executor, Runtime},
     mcp, network, openai, platform as fsx,
 };
-use local_agent_core::file_journal::FileJournal;
+use local_agent_core::file_journal::{FileJournal, Recovery};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::{
@@ -29,7 +29,7 @@ const HELP: &str = "RustE local agent host
   ruste init DIRECTORY
   ruste [--config PATH] permissions | approve | revoke | doctor
   ruste [--config PATH] run [--prompt TEXT | --stdin]
-  ruste [--config PATH] undo CHANGE_ID | recover
+  ruste [--config PATH] undo CHANGE_ID | recover [--session]
   ruste [--config PATH] network [TURN_ID]
 
 The default configuration is ruste.toml in the current directory.
@@ -77,6 +77,7 @@ pub fn run(arguments: impl IntoIterator<Item = OsString>) -> Result<()> {
                 || args.len() == 2 && args[0] == "--prompt"
         }
         "undo" => args.len() == 1,
+        "recover" => args.is_empty() || (args.len() == 1 && args[0] == "--session"),
         "network" => args.len() <= 1,
         _ => args.is_empty(),
     };
@@ -121,6 +122,21 @@ pub fn run(arguments: impl IntoIterator<Item = OsString>) -> Result<()> {
             let id = args[0].to_str().ok_or("Invalid workspace change ID")?;
             profile.workspace.undo(id)?;
             println!("Undid workspace change {id}.");
+            Ok(())
+        }
+        "recover" if !args.is_empty() => {
+            let store = ApprovalStore::open(profile.workspace.path(), false)?
+                .ok_or("No saved session for this profile")?;
+            let path = session_path(&profile, &store)?;
+            let journal = FileJournal::open_with_recovery(
+                &path,
+                &profile.binding()?,
+                Recovery::DiscardIncompleteTail,
+            )?;
+            println!(
+                "Discarded {} incomplete session journal bytes.",
+                journal.recovery().discarded_bytes
+            );
             Ok(())
         }
         "recover" => {
@@ -197,6 +213,10 @@ fn acquire(profile: &Profile) -> Result<(ApprovalStore, Approved)> {
     Ok((store, approved))
 }
 
+fn session_path(profile: &Profile, store: &ApprovalStore) -> Result<PathBuf> {
+    Ok(fsx::fd_path(store.folder()).join(format!("session-{}.journal", profile.launch.digest()?)))
+}
+
 fn run_agent(profile: &Profile, args: &[OsString]) -> Result<()> {
     profile.workspace.check_clean()?;
     let (store, approved) = acquire(profile)?;
@@ -222,8 +242,7 @@ fn run_agent(profile: &Profile, args: &[OsString]) -> Result<()> {
         check_prompt(prompt)?;
     }
     let binding = profile.binding()?;
-    let path =
-        fsx::fd_path(store.folder()).join(format!("session-{}.journal", profile.launch.digest()?));
+    let path = session_path(profile, &store)?;
     let mut journal = if path.symlink_metadata().is_ok() {
         FileJournal::open(&path, &binding)?
     } else {

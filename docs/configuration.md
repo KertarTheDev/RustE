@@ -145,3 +145,9 @@ headers. Treat its assessment as judgment alongside deterministic flags.
 State is held under `$XDG_STATE_HOME/ruste` or `$HOME/.local/state/ruste`.
 Use a trusted, user-owned, non-writable-by-others state parent outside the
 project and any writable global grants.
+
+If an interrupted write leaves an incomplete final session frame, run
+`ruste --config PATH recover --session` with the same profile. The command
+validates the committed frames, reports the number of discarded bytes, and
+runs offline. A corrupt frame or a different profile binding leaves the saved
+journal intact. Use `ruste --config PATH recover` for workspace transactions.
